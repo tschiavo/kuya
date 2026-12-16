@@ -1,0 +1,20 @@
+{
+  "HD2023.zip": {
+    "file_name": "HD2023.zip",
+    "retrieved_at": "2026-12-16T16:16:41+00:00",
+    "sha256": "e11d35af6f50fbe2f51d8ddd5a9d4f49860abbab7d73beae1f8524f13ad8945b",
+    "size_bytes": 1110720,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2023.zip",
+    "year": 2023
+  },
+  "HD2023_Dict.zip": {
+    "file_name": "HD2023_Dict.zip",
+    "retrieved_at": "2026-12-16T16:16:42+00:00",
+    "sha256": "131d8f2f56a71078ea453989384cce91985fa2a29a94f168a718dedc6a466e3b",
+    "size_bytes": 151910,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2023_Dict.zip",
+    "year": 2023
+  }
+}
