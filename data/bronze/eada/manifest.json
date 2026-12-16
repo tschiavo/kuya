@@ -1,0 +1,15 @@
+{
+  "EADA_2024-2025.zip": {
+    "academic_year": "2024-2025",
+    "description": "Data are stored in two Excel, two SAS, and two SPSS files. Each file format has a record for every sport in every institution, and a record per institution. In addition, codebooks have been provided for each file as Word documents.",
+    "file_name": "EADA_2024-2025.zip",
+    "format": "Multiple",
+    "link_name": "Data for academic year 2024-25",
+    "retrieved_at": "2026-12-16T16:08:21+00:00",
+    "sha256": "f510439ffa7625a4065690bbd8c77bd8990618ef58d5aba65ef360b8b4d31264",
+    "size_bytes": 12034717,
+    "source": "eada",
+    "source_url": "https://ope.ed.gov/athletics/api/dataFiles/file?fileName=EADA_2024-2025.zip",
+    "year": 2025
+  }
+}

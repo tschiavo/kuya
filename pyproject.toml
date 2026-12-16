@@ -1,0 +1,36 @@
+[project]
+name = "kuya"
+version = "0.1.0"
+description = "Kuya — historical financial & operational data library for NCAA Division I athletic departments"
+authors = [{name = "Tony Schiavo"}]
+requires-python = ">=3.11"
+license = "MIT"
+
+dependencies = [
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "duckdb>=0.9",
+    "requests>=2.31",
+    "openpyxl>=3.1",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+pdf = [
+    "pdfplumber>=0.11",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["kuya*"]
+
+[tool.ruff]
+line-length = 100
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

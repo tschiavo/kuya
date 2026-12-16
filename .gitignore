@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Kuya data lake
+# Bronze = original source artifacts (large / binary). Kept out of git;
+# object storage or git-LFS is the intended home. Manifests ARE tracked.
+# (Re-include directories first, or git won't descend to find the manifest.)
+data/bronze/**
+!data/bronze/**/
+!data/bronze/**/manifest.json
+# Silver = normalized parquet (regenerable from bronze). Excluded.
+data/silver/**
+# Document store blobs (PDFs etc.). Excluded; the documents index is tracked.
+data/documents/blobs/**
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Env / secrets
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

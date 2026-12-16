@@ -1,0 +1,12 @@
+source_field,canonical_code,aggregation,notes
+STUDENTAID_TOTAL,athletic_student_aid,direct,EADA reports by gender (MEN/WOMEN/COED); TOTAL maps to canonical
+RECRUITEXP_TOTAL,recruiting,direct,EADA by gender; TOTAL maps to canonical
+HDCOACH_SALARY_COED,coaching_salaries_university,partial,Head-coach salaries; combine with assistant-coach for full coaching comp
+ASCOACH_SALARY_COED,coaching_salaries_university,partial,Assistant-coach salaries; combine with head-coach for full coaching comp
+GRND_TOTAL_REVENUE,total_operating_rev,direct,"EADA grand-total revenue (verify exact column name in codebook)"
+GRND_TOTAL_EXPENSE,total_operating_exp,direct,"EADA grand-total expense (verify exact column name in codebook)"
+# NOTE: EADA does NOT provide most MFRS revenue line items (ticket_sales,
+# media_rights, contributions, ncaa_distributions, etc.). Those come from
+# Knight-Newhouse and university AUP PDFs. This crosswalk is intentionally
+# sparse: EADA's strength is participation + by-sport operating detail, not
+# revenue composition. Fill GRND_TOTAL_* exact names from SchoolsDoc/InstlevelDataDoc codebooks.
