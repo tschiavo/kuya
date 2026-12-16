@@ -57,23 +57,43 @@ def _load_manifest() -> dict:
     return json.loads(MANIFEST.read_text())
 
 
+def _read_hd(zip_path) -> pd.DataFrame:
+    """Read an HD csv, tolerant of older files (lowercase headers, latin-1)."""
+    with zipfile.ZipFile(zip_path) as zf:
+        csv_name = next(n for n in zf.namelist() if n.lower().endswith(".csv"))
+        raw = zf.read(csv_name)
+    df = None
+    for enc in ("utf-8-sig", "latin-1"):
+        try:
+            df = pd.read_csv(io.BytesIO(raw), encoding=enc, low_memory=False)
+            break
+        except UnicodeDecodeError:
+            continue
+    if df is None:  # last resort: drop undecodable bytes
+        df = pd.read_csv(io.BytesIO(raw), encoding="latin-1",
+                         encoding_errors="replace", low_memory=False)
+    df.columns = [str(c).upper() for c in df.columns]  # early years are lowercase
+    return df
+
+
 def normalize_year(year: int) -> dict:
     manifest = _load_manifest()
     key = f"HD{year}.zip"
     if key not in manifest:
         raise ValueError(f"{key} not in bronze manifest; fetch it first.")
-    zip_path = BRONZE_IPEDS / key
-    with zipfile.ZipFile(zip_path) as zf:
-        csv_name = next(n for n in zf.namelist() if n.lower().endswith(".csv"))
-        df = pd.read_csv(io.BytesIO(zf.read(csv_name)), encoding="utf-8-sig",
-                         dtype={"UNITID": "Int64", "OPEID": "string", "ZIP": "string"},
-                         low_memory=False)
+    df = _read_hd(BRONZE_IPEDS / key)
 
     cols = [c for c in KEEP if c in df.columns]
     out = df[cols].copy()
-    out["control_label"] = out["CONTROL"].map(CONTROL)
-    out["sector_label"] = out["SECTOR"].map(SECTOR)
-    out["iclevel_label"] = out["ICLEVEL"].map(ICLEVEL)
+    out["UNITID"] = pd.to_numeric(out["UNITID"], errors="coerce").astype("Int64")
+    for c in ("OPEID", "ZIP"):
+        if c in out.columns:
+            out[c] = out[c].astype("string")
+    # Code→label decodes, each guarded (older files may omit a column).
+    for col, mapping, label in (("CONTROL", CONTROL, "control_label"),
+                                ("SECTOR", SECTOR, "sector_label"),
+                                ("ICLEVEL", ICLEVEL, "iclevel_label")):
+        out[label] = pd.to_numeric(out[col], errors="coerce").map(mapping) if col in out.columns else pd.NA
     out = out.rename(columns={"UNITID": "unitid"})
     out["source"] = SOURCE
     out["directory_year"] = year

@@ -1,4 +1,382 @@
 {
+  "HD2002.zip": {
+    "file_name": "HD2002.zip",
+    "retrieved_at": "2026-12-16T17:16:14+00:00",
+    "sha256": "92c59fbfc243f6afd1420f2fcb7ddac2b227f699672434da5f626f7736080c16",
+    "size_bytes": 886363,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2002.zip",
+    "year": 2002
+  },
+  "HD2002_Dict.zip": {
+    "file_name": "HD2002_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:14+00:00",
+    "sha256": "b5be2b13a8f6cdf95747cf842b5341271cf6e766c237702f30e284a1f7be5e3b",
+    "size_bytes": 29582,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2002_Dict.zip",
+    "year": 2002
+  },
+  "HD2003.zip": {
+    "file_name": "HD2003.zip",
+    "retrieved_at": "2026-12-16T17:16:17+00:00",
+    "sha256": "1448f42f112f8127c1d003caec8d983317c433c0e98d636ae1b5f19c7880f349",
+    "size_bytes": 755188,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2003.zip",
+    "year": 2003
+  },
+  "HD2003_Dict.zip": {
+    "file_name": "HD2003_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:17+00:00",
+    "sha256": "10fe9e99741093659ffed945afd479b89133d0836ea47f6f7235a2610f9fbf10",
+    "size_bytes": 26619,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2003_Dict.zip",
+    "year": 2003
+  },
+  "HD2004.zip": {
+    "file_name": "HD2004.zip",
+    "retrieved_at": "2026-12-16T17:16:18+00:00",
+    "sha256": "92a3dc3079f3e7cd5dcd2693361ee8a84661c373851682a9d4a21a36fd95aa5f",
+    "size_bytes": 559584,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2004.zip",
+    "year": 2004
+  },
+  "HD2004_Dict.zip": {
+    "file_name": "HD2004_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:19+00:00",
+    "sha256": "86d9df590dd1de0ac71d16c628f045e0a0fe7e637788b7019de35acc146ae464",
+    "size_bytes": 51321,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2004_Dict.zip",
+    "year": 2004
+  },
+  "HD2005.zip": {
+    "file_name": "HD2005.zip",
+    "retrieved_at": "2026-12-16T17:16:20+00:00",
+    "sha256": "b6c9c0e4634f4404d0670c907e22964ea96932eb2cebbc2efb0759fe055ecbb7",
+    "size_bytes": 587283,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2005.zip",
+    "year": 2005
+  },
+  "HD2005_Dict.zip": {
+    "file_name": "HD2005_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:21+00:00",
+    "sha256": "09ed6d6ba59250a656453f212aeca776b57108b84aa8b153659bd62fb89008f4",
+    "size_bytes": 66305,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2005_Dict.zip",
+    "year": 2005
+  },
+  "HD2006.zip": {
+    "file_name": "HD2006.zip",
+    "retrieved_at": "2026-12-16T17:16:21+00:00",
+    "sha256": "2fe089ae93b3df0085e31ee76471db2cedbc8d2d1d08a6497f460d5cec68cab6",
+    "size_bytes": 625527,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2006.zip",
+    "year": 2006
+  },
+  "HD2006_Dict.zip": {
+    "file_name": "HD2006_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:22+00:00",
+    "sha256": "f481d2f29c0b057b86d8aee29a7bbce9cb00a091b978a33fc1455ec9b26f1938",
+    "size_bytes": 78533,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2006_Dict.zip",
+    "year": 2006
+  },
+  "HD2007.zip": {
+    "file_name": "HD2007.zip",
+    "retrieved_at": "2026-12-16T17:16:23+00:00",
+    "sha256": "ee66cd0e6676b63dd051d4469d93ddf9492b1d6a2983105a061d2ddc0ac0717d",
+    "size_bytes": 620694,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2007.zip",
+    "year": 2007
+  },
+  "HD2007_Dict.zip": {
+    "file_name": "HD2007_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:23+00:00",
+    "sha256": "496f6fff5bedfaee8dd7c39b5efee7d4a85d20a460997f38017fc69c442a16ea",
+    "size_bytes": 120536,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2007_Dict.zip",
+    "year": 2007
+  },
+  "HD2008.zip": {
+    "file_name": "HD2008.zip",
+    "retrieved_at": "2026-12-16T17:16:24+00:00",
+    "sha256": "eb760d8fd5fa8591e2e4149af1c1954e52ba9a8aacbb5327d066511ff8d7d25b",
+    "size_bytes": 645108,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2008.zip",
+    "year": 2008
+  },
+  "HD2008_Dict.zip": {
+    "file_name": "HD2008_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:25+00:00",
+    "sha256": "a2e02ec8654e63f6b12476b2b39225b1a0d7e9616a01a8d57b83d2c856315a9b",
+    "size_bytes": 111226,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2008_Dict.zip",
+    "year": 2008
+  },
+  "HD2009.zip": {
+    "file_name": "HD2009.zip",
+    "retrieved_at": "2026-12-16T17:16:25+00:00",
+    "sha256": "6639ed79d93a4313e0be5830d8250709924811f8dec3fb664a9dea56f7dc1774",
+    "size_bytes": 816097,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2009.zip",
+    "year": 2009
+  },
+  "HD2009_Dict.zip": {
+    "file_name": "HD2009_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:26+00:00",
+    "sha256": "b2da7b5bb559f032a9c2a08e583ed2f6ab9ab2efbff84dacd86619a633891533",
+    "size_bytes": 71029,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2009_Dict.zip",
+    "year": 2009
+  },
+  "HD2010.zip": {
+    "file_name": "HD2010.zip",
+    "retrieved_at": "2026-12-16T17:16:27+00:00",
+    "sha256": "72874b792f3c17c143002261af505340742f361645814f120216bda0ccaddb9c",
+    "size_bytes": 911357,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2010.zip",
+    "year": 2010
+  },
+  "HD2010_Dict.zip": {
+    "file_name": "HD2010_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:27+00:00",
+    "sha256": "e5aae5fa45bb36b328fae3f4fdbd2b3ee43eca0b315688c9c910bd22f95dabbf",
+    "size_bytes": 160340,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2010_Dict.zip",
+    "year": 2010
+  },
+  "HD2011.zip": {
+    "file_name": "HD2011.zip",
+    "retrieved_at": "2026-12-16T17:16:29+00:00",
+    "sha256": "cc25e07c20380b1254f3a2d000d118cb1ec920d989a3071058c21ac8732548b6",
+    "size_bytes": 999029,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2011.zip",
+    "year": 2011
+  },
+  "HD2011_Dict.zip": {
+    "file_name": "HD2011_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:30+00:00",
+    "sha256": "44156b96da8644a071777c159c37e6f6efad6036ab0c1c103eae37153c296de4",
+    "size_bytes": 151328,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2011_Dict.zip",
+    "year": 2011
+  },
+  "HD2012.zip": {
+    "file_name": "HD2012.zip",
+    "retrieved_at": "2026-12-16T17:16:31+00:00",
+    "sha256": "8d806d818194ccefdc594204025d4c17610338770a0ff130d28f251eec05691e",
+    "size_bytes": 1021812,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2012.zip",
+    "year": 2012
+  },
+  "HD2012_Dict.zip": {
+    "file_name": "HD2012_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:31+00:00",
+    "sha256": "2201dfe4bb028a7e18ab964c44048c771bf66c3b6495e5dd435b1356db6df97b",
+    "size_bytes": 143898,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2012_Dict.zip",
+    "year": 2012
+  },
+  "HD2013.zip": {
+    "file_name": "HD2013.zip",
+    "retrieved_at": "2026-12-16T17:16:33+00:00",
+    "sha256": "d9690d6c37c1616f5c7e9f5ea845a9a9a72ea06665db2626bfb07c5c5dff809f",
+    "size_bytes": 1006235,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2013.zip",
+    "year": 2013
+  },
+  "HD2013_Dict.zip": {
+    "file_name": "HD2013_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:39+00:00",
+    "sha256": "313fafff0e439e0f13cde9066a9b9bf79903be7d1e610ee9b131e24629a0309f",
+    "size_bytes": 214423,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2013_Dict.zip",
+    "year": 2013
+  },
+  "HD2014.zip": {
+    "file_name": "HD2014.zip",
+    "retrieved_at": "2026-12-16T17:16:40+00:00",
+    "sha256": "ff890e8305d3576c9ab9a0f3c6837ebce4fe5ce5c0d92374a0773f0a9f4150b8",
+    "size_bytes": 1076134,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2014.zip",
+    "year": 2014
+  },
+  "HD2014_Dict.zip": {
+    "file_name": "HD2014_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:41+00:00",
+    "sha256": "3daa3ae6aa8ca3d55a1acb757c6d262f85ed58569886ad0831b092c6d1416f32",
+    "size_bytes": 216601,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2014_Dict.zip",
+    "year": 2014
+  },
+  "HD2015.zip": {
+    "file_name": "HD2015.zip",
+    "retrieved_at": "2026-12-16T17:16:42+00:00",
+    "sha256": "17db8753dd1dc404899d8a40fbc4c1eb3d96dd07d06b4b21e6ad994c778351df",
+    "size_bytes": 1090917,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2015.zip",
+    "year": 2015
+  },
+  "HD2015_Dict.zip": {
+    "file_name": "HD2015_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:43+00:00",
+    "sha256": "be4a34b449d3ecc3cc8b475bcc9fc3ee8c79f8b63f2a6f70c02401cec2c5cd9f",
+    "size_bytes": 221521,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2015_Dict.zip",
+    "year": 2015
+  },
+  "HD2016.zip": {
+    "file_name": "HD2016.zip",
+    "retrieved_at": "2026-12-16T17:16:46+00:00",
+    "sha256": "a09e91d3e3b7ef63fb30b5372402f3805c5da1c74959925486036745f2fb664e",
+    "size_bytes": 1194954,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2016.zip",
+    "year": 2016
+  },
+  "HD2016_Dict.zip": {
+    "file_name": "HD2016_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:46+00:00",
+    "sha256": "5f862ed9c3955dd07967660fa7e0151b4c841e763c35e6f67580265b183af53b",
+    "size_bytes": 220927,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2016_Dict.zip",
+    "year": 2016
+  },
+  "HD2017.zip": {
+    "file_name": "HD2017.zip",
+    "retrieved_at": "2026-12-16T17:16:47+00:00",
+    "sha256": "4dbb7905c0436ed97920d4d876e4c598f5f18c2c742dab9972b804b6ee133e57",
+    "size_bytes": 1147093,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2017.zip",
+    "year": 2017
+  },
+  "HD2017_Dict.zip": {
+    "file_name": "HD2017_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:48+00:00",
+    "sha256": "a08c0b600aa26a362016bb6cb85c30dcbb28f5a1f11ce29cb25e4d98bccf8a58",
+    "size_bytes": 217628,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2017_Dict.zip",
+    "year": 2017
+  },
+  "HD2018.zip": {
+    "file_name": "HD2018.zip",
+    "retrieved_at": "2026-12-16T17:16:49+00:00",
+    "sha256": "4e632bc76441c12e8e42b4e66dd6af99aa332342c4879920c09d7d8317cf9b29",
+    "size_bytes": 1080905,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2018.zip",
+    "year": 2018
+  },
+  "HD2018_Dict.zip": {
+    "file_name": "HD2018_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:50+00:00",
+    "sha256": "ebbe6873fbef78fd744adc935514af5d7cdfbf0d225bcc4ea1b5b982df53ac54",
+    "size_bytes": 226444,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2018_Dict.zip",
+    "year": 2018
+  },
+  "HD2019.zip": {
+    "file_name": "HD2019.zip",
+    "retrieved_at": "2026-12-16T17:16:52+00:00",
+    "sha256": "727cb3484666e5fea8669ce0fb2ad4606ed19531b47cf428d6748072d7e7ab26",
+    "size_bytes": 1048337,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2019.zip",
+    "year": 2019
+  },
+  "HD2019_Dict.zip": {
+    "file_name": "HD2019_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:53+00:00",
+    "sha256": "3200e733eed31ba315950c03cb68ff899d1418b5e182dcbca1a1b1d92893ccd7",
+    "size_bytes": 224697,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2019_Dict.zip",
+    "year": 2019
+  },
+  "HD2020.zip": {
+    "file_name": "HD2020.zip",
+    "retrieved_at": "2026-12-16T17:16:54+00:00",
+    "sha256": "cfbdf04201f4be4ae6f98b3800424b6fffd498ec2932f34d287b3d9f17aa3475",
+    "size_bytes": 1032613,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2020.zip",
+    "year": 2020
+  },
+  "HD2020_Dict.zip": {
+    "file_name": "HD2020_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:54+00:00",
+    "sha256": "8e043194fe0e3f8874217b92c20e359572796dad67caaed857ad1ef3d2c88906",
+    "size_bytes": 216540,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2020_Dict.zip",
+    "year": 2020
+  },
+  "HD2021.zip": {
+    "file_name": "HD2021.zip",
+    "retrieved_at": "2026-12-16T17:16:55+00:00",
+    "sha256": "6ea1a974e2994cfcf066b4910bcdad7b0df6f927e6871f3d55532af94b965389",
+    "size_bytes": 1022829,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2021.zip",
+    "year": 2021
+  },
+  "HD2021_Dict.zip": {
+    "file_name": "HD2021_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:56+00:00",
+    "sha256": "ccb3ce2e5b80dcbbc74de38d668384dd4ae6c1df01914a1993002886b6809676",
+    "size_bytes": 212850,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2021_Dict.zip",
+    "year": 2021
+  },
+  "HD2022.zip": {
+    "file_name": "HD2022.zip",
+    "retrieved_at": "2026-12-16T17:16:58+00:00",
+    "sha256": "e36389b793741bf6886b8d85fa9b42614644162b0d0b1d024a663a9c1865c782",
+    "size_bytes": 1053927,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2022.zip",
+    "year": 2022
+  },
+  "HD2022_Dict.zip": {
+    "file_name": "HD2022_Dict.zip",
+    "retrieved_at": "2026-12-16T17:16:58+00:00",
+    "sha256": "8999be0ae98d4993af1af19b1710cd113349e2f3d001dae265c47c17588ea6fd",
+    "size_bytes": 211086,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2022_Dict.zip",
+    "year": 2022
+  },
   "HD2023.zip": {
     "file_name": "HD2023.zip",
     "retrieved_at": "2026-12-16T16:16:41+00:00",
@@ -16,5 +394,23 @@
     "source": "ipeds",
     "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2023_Dict.zip",
     "year": 2023
+  },
+  "HD2024.zip": {
+    "file_name": "HD2024.zip",
+    "retrieved_at": "2026-12-16T17:17:01+00:00",
+    "sha256": "d98425c123d7c0e872aec6e83960dfb501884818bf17385c340790f3d1f28345",
+    "size_bytes": 1088372,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
+    "year": 2024
+  },
+  "HD2024_Dict.zip": {
+    "file_name": "HD2024_Dict.zip",
+    "retrieved_at": "2026-12-16T17:17:02+00:00",
+    "sha256": "a68c38003a9e56b1b5f444377540d5120d86cecc35855f84f1393480b862487d",
+    "size_bytes": 140379,
+    "source": "ipeds",
+    "source_url": "https://nces.ed.gov/ipeds/datacenter/data/HD2024_Dict.zip",
+    "year": 2024
   }
 }
