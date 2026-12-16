@@ -122,8 +122,41 @@ def build_documents(con: duckdb.DuckDBPyConnection) -> None:
     logger.info("  v_documents: view created")
 
 
+def build_conferences(con: duckdb.DuckDBPyConnection) -> None:
+    """Load the time-aware conference dimension (stints) as a gold table."""
+    csv = DIMENSIONS_DIR / "conferences.csv"
+    if not csv.exists():
+        logger.warning("  dim_conference_membership: no conferences.csv; skipping")
+        return
+    con.execute(f"""
+        CREATE OR REPLACE TABLE dim_conference_membership AS
+        SELECT unitid, institution_name, conference, conference_group,
+               CAST(start_year AS INTEGER) AS start_year,
+               TRY_CAST(end_year AS INTEGER) AS end_year  -- NULL = current
+        FROM read_csv_auto('{csv}', header=true)
+    """)
+    n = con.sql("SELECT count(*) FROM dim_conference_membership").fetchall()[0][0]
+    logger.info(f"  dim_conference_membership: {n:,} stints")
+
+
 def build_serving_views(con: duckdb.DuckDBPyConnection) -> None:
     tables = {r[0] for r in con.sql("SHOW TABLES").fetchall()}
+
+    # Each EADA institution-year tagged with the conference in effect that year
+    # (realignment-aware). NULL conference = outside the v1 set (G5/FCS/indep).
+    if {"dim_conference_membership", "fact_eada_institution_year"} <= tables:
+        con.execute("""
+            CREATE OR REPLACE VIEW v_institution_conference AS
+            SELECT e.unitid, e.survey_year, i.institution_name, i.state,
+                   c.conference, c.conference_group
+            FROM (SELECT DISTINCT unitid, survey_year FROM fact_eada_institution_year) e
+            LEFT JOIN dim_institution i USING (unitid)
+            LEFT JOIN dim_conference_membership c
+                   ON c.unitid = e.unitid
+                  AND c.start_year <= e.survey_year
+                  AND COALESCE(c.end_year, 9999) >= e.survey_year
+        """)
+        logger.info("  view: v_institution_conference")
 
     if "fact_line_item" in tables:
         # Extraction QA — one row per report, so coverage/trust is visible.
@@ -170,6 +203,7 @@ def build(sources: list[str]) -> None:
             build_fact_kn(con)
         if "eada" in sources:
             build_eada(con)
+        build_conferences(con)
         build_documents(con)
         build_serving_views(con)
         logger.info("Gold build complete. Objects:")
