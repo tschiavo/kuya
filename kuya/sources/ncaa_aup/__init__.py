@@ -106,4 +106,29 @@ REPORTS = [
      "url": "https://athleticscontracts.unm.edu/ncaa-financial-reports/fy25-ncaa-report.pdf"},
     {"unitid": 187985, "fiscal_year": 2024, "institution_name": "University of New Mexico-Main Campus", "doc_type": _D,
      "url": "https://athleticscontracts.unm.edu/ncaa-financial-reports/fy24-ncaa-report.pdf"},
+
+    # --- University of Houston System (fiscal year ends Aug 31) ---
+    {"unitid": 225511, "fiscal_year": 2023, "institution_name": "University of Houston", "doc_type": _D,
+     "url": "https://uhsystem.edu/offices/internal-audit/_documents/reports-documents/external-reports/fy-2024-external-reports/athletics-external-audit.pdf"},
+    {"unitid": 225511, "fiscal_year": 2022, "institution_name": "University of Houston", "doc_type": _D,
+     "url": "https://www.uhsystem.edu/offices/internal-audit/_documents/reports-documents/external-reports/fy-2023-external-audit-reports/1.-ncaa.pdf"},
+
+    # (Utah State Auditor FY2018 reports for Utah/Utah State/Weber/Southern
+    # Utah/Utah Tech are on reporting.auditor.utah.gov, but that host serves an
+    # incomplete TLS chain that the fetcher rejects — omitted rather than
+    # disable certificate verification.)
+
+    # --- Other institutional / state postings (fiscal year ends June 30) ---
+    {"unitid": 209551, "fiscal_year": 2021, "institution_name": "University of Oregon", "doc_type": _D,
+     "url": "https://static.goducks.com/custompages/pages/athlfin/FY2021%20NCAA%20Agreed%20Upon%20Procedures.pdf"},
+    {"unitid": 209542, "fiscal_year": 2021, "institution_name": "Oregon State University", "doc_type": _D,
+     "url": "https://bid.oregonstate.edu/opportunity/viewFile/48304/Exhibit%20D%202021%20NCAA%20AUP%20Summary%20and%20Final%20Report.pdf"},
+    {"unitid": 145637, "fiscal_year": 2023, "institution_name": "University of Illinois Urbana-Champaign", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/fightingillini.com/documents/2024/1/22/FY23_DIA_Audit_Report.pdf"},
+    {"unitid": 150136, "fiscal_year": 2017, "institution_name": "Ball State University", "doc_type": _D,
+     "url": "https://www.in.gov/sboa/WebReports/B49578.pdf"},
+    {"unitid": 133669, "fiscal_year": 2017, "institution_name": "Florida Atlantic University", "doc_type": _D,
+     "url": "https://www.fau.edu/controller/general-accounting/documents/fl-atlantic-univ-aup-6-30-17.pdf"},
+    {"unitid": 157951, "fiscal_year": 2021, "institution_name": "Western Kentucky University", "doc_type": _D,
+     "url": "https://www-prod01.wku.edu/regents/2022/wkuncaa_auditreport_fy21.pdf"},
 ]

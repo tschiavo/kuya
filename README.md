@@ -51,8 +51,11 @@ python -m kuya.sources.ipeds.fetch --year 2023
 python -m kuya.process.ipeds.normalize --year 2023
 
 # NCAA AUP report PDFs (document store + canonical facts, with reconciliation QA)
+python -m kuya.sources.ncaa_aup.resolve "Stephen F Austin"   # name -> IPEDS unitid
 python -m kuya.sources.ncaa_aup.fetch          # seed registry (e.g. UTSA FY2024)
-python -m kuya.process.ncaa_aup.extract
+python -m kuya.process.ncaa_aup.extract        # -> silver facts; prints reconciled N/M
+python -m kuya.process.ncaa_aup.diagnose       # triage failures (unmapped rows + gaps)
+python -m kuya.process.ncaa_aup.coverage       # coverage vs. public D-I universe
 
 # Knight-Newhouse (register & export manually first — license-gated)
 python -m kuya.sources.knight_newhouse.load path/to/export.csv
@@ -61,3 +64,6 @@ python -m kuya.process.knight_newhouse.normalize path/to/export.csv
 
 Join key across sources: **`unitid`** (IPEDS UNITID). Filter to Division I via
 EADA `ClassificationCode`.
+
+To add more AUP reports (find URL → resolve unitid → fetch → extract → diagnose
+→ crosswalk → gold), follow **[docs/ncaa_aup_runbook.md](docs/ncaa_aup_runbook.md)**.

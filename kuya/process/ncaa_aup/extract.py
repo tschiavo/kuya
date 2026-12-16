@@ -135,8 +135,10 @@ def _section_and_item(raw_label: str) -> tuple[str | None, str]:
     if m:
         raw_label = raw_label[m.end():]
         # only AFTER a line number is a lone uppercase letter a sub-item marker
-        # ("6AIndirect" -> "Indirect"); never strip from "NCAA", "In-Kind", etc.
-        raw_label = re.sub(r"^[A-Z](?=[A-Z])", "", raw_label)
+        # ("6AIndirect" -> "Indirect"). Require the next char to be Upper+lower so
+        # we strip the "A" of "AIndirect" but never the "N" of an all-caps word
+        # like "NCAA" (which would wrongly yield "CAA Distributions").
+        raw_label = re.sub(r"^[A-Z](?=[A-Z][a-z])", "", raw_label)
     return sec, norm(raw_label.strip())
 
 
@@ -150,11 +152,12 @@ def _is_schedule_page(text: str) -> bool:
     return bool(has_totals and has_items)
 
 
-def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) -> pd.DataFrame:
+def _parse_emitted(pdf_path, crosswalk: dict) -> list[dict]:
+    """Parse schedule pages into an ordered list of value rows, each
+    {item, section, code, vals}. Shared by extract_doc (which turns it into
+    facts) and diagnose (which reports what did and didn't map) so both see the
+    exact same parse."""
     import pdfplumber
-
-    crosswalk = _load_crosswalk()
-    pdf_path = blob_path(storage_uri)
 
     def lookup(sec, lab):
         return crosswalk.get((sec, lab)) or crosswalk.get(("any", lab))
@@ -185,7 +188,6 @@ def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) ->
     #  - a value-less line is instead appended to the previous emitted row when
     #    that row didn't map and the combination does (downward wrap).
     # This keeps stacked wraps (two adjacent wrapped items) correctly paired.
-    records: list[dict] = []
     section = None
     pending = None
     emitted: list[dict] = []  # value rows, in order, each {item, section, code, vals}
@@ -219,7 +221,15 @@ def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) ->
                 code, item = lookup(sec, combo), combo
         pending = None
         emitted.append({"item": item, "section": sec, "code": code, "vals": r["vals"]})
+    return emitted
 
+
+def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) -> pd.DataFrame:
+    crosswalk = _load_crosswalk()
+    pdf_path = blob_path(storage_uri)
+    emitted = _parse_emitted(pdf_path, crosswalk)
+
+    records: list[dict] = []
     unmatched = [e["item"] for e in emitted if e["code"] is None and len(e["vals"]) >= 2 and e["item"]]
     for e in emitted:
         if e["code"] is None:

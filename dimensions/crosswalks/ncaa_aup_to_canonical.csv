@@ -116,3 +116,9 @@ revenue,other operating revenues,other_operating_rev
 any,excess deficiency of revenues over under exp,excess_deficiency
 revenue,indirect institutional support athletic facilities debt service,indirect_inst_support_facilities
 expense,post season football expenses coaching compensation bonuses,postseason_football_coaching_comp
+revenue,direct government support,direct_government_support
+revenue,program novelty parking concession sales,program_concessions_parking
+expense,support staff administrative salaries benefits and bonuses paid by the university and related entities,support_staff_comp_university
+any,excess deficiency of operating revenues over under expenses,excess_deficiency
+any,excess deficiency of operating over under expenses,excess_deficiency
+any,results of operations,excess_deficiency
