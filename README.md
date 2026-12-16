@@ -22,10 +22,10 @@ licensing/coverage caveats).
 
 | Source | Status | Role |
 |---|---|---|
-| **EADA** (U.S. Dept. of Education) | ✅ ingestion implemented | Broad spine: participation, by-sport/by-gender operating detail, coaching pay, top-line revenue/expense; ~2,037 institutions, 2000-01 → 2024-25, public domain |
-| **Knight-Newhouse** | planned | MFRS revenue/expense line-item composition (public schools; license-gated) |
-| **NCAA MFRS via university AUP PDFs** | planned | Deepest line-item × sport detail (document extraction) |
-| **IPEDS** | planned | Institution dimension / UNITID backbone |
+| **IPEDS** (NCES) | ✅ bronze + silver | Institution master / UNITID backbone (~6,100 institutions; control/sector/Carnegie/location) |
+| **EADA** (U.S. Dept. of Education) | ✅ bronze + silver | Broad spine: participation, by-sport/by-gender operating detail, coaching pay, top-line revenue/expense; ~2,037 institutions, 2000-01 → 2024-25, public domain |
+| **NCAA AUP PDFs** (university disclosures) | ✅ document store + extractor | Deepest line-item × sport detail; canonical facts with reconciliation QA |
+| **Knight-Newhouse** | ✅ loader + crosswalk (manual) | MFRS revenue/expense line-item composition; **raw data registration-gated & non-commercial-licensed — manual export only, not auto-fetched** |
 
 ## Quickstart (EADA)
 
@@ -41,6 +41,22 @@ python -m kuya.process.eada.normalize
 
 # Query
 python -c "import duckdb; print(duckdb.sql(\"select count(*) from 'data/silver/eada/institution_year/**/*.parquet'\"))"
+```
+
+### Other sources
+
+```bash
+# IPEDS institution master
+python -m kuya.sources.ipeds.fetch --year 2023
+python -m kuya.process.ipeds.normalize --year 2023
+
+# NCAA AUP report PDFs (document store + canonical facts, with reconciliation QA)
+python -m kuya.sources.ncaa_aup.fetch          # seed registry (e.g. UTSA FY2024)
+python -m kuya.process.ncaa_aup.extract
+
+# Knight-Newhouse (register & export manually first — license-gated)
+python -m kuya.sources.knight_newhouse.load path/to/export.csv
+python -m kuya.process.knight_newhouse.normalize path/to/export.csv
 ```
 
 Join key across sources: **`unitid`** (IPEDS UNITID). Filter to Division I via

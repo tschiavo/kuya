@@ -1,0 +1,25 @@
+kn_field,relationship,canonical_codes,notes
+Ticket Sales,direct,ticket_sales,
+Donor Contributions,direct,contributions,
+Institutional/Government Support,aggregate,direct_institutional_support;direct_government_support;indirect_institutional_support,KN bundles institutional + government + indirect support
+Student Fees,direct,student_fees,
+Total Institutional/Government Support and Student Fees,subtotal,direct_institutional_support;direct_government_support;indirect_institutional_support;student_fees,KN subtotal
+"Conference/NCAA Distributions, Media Rights, and Post-Season Football",aggregate,ncaa_distributions;conference_distributions;media_rights;conference_distributions_football_bowl,KN bundles distributions + media + post-season
+"Corporate Sponsorship, Advertising, Licensing",direct,royalties_licensing_sponsorship,
+Competition Guarantees (Revenues),direct,guarantees_rev,
+Other Revenue,aggregate,other_operating_rev;program_concessions_parking;sports_camp_rev;endowment_investment_income;in_kind;third_party_compensation_rev,KN residual revenue bucket
+Total Revenues,summary,total_operating_rev,
+Coaches Compensation,aggregate,coaching_salaries_university;coaching_salaries_third_party,
+Non-Coaching Athletics Staff Compensation,aggregate,support_staff_comp_university;support_staff_comp_third_party,
+Athlete Scholarships and Related Support,direct,athletic_student_aid,
+Athlete Scholarships Only,subset,athletic_student_aid,Subset of athlete scholarships + related support
+Institutional NIL Revenue Share,direct,nil_revenue_share,FY2025+
+Game Expenses and Travel,aggregate,game_expenses;team_travel,
+Recruiting,direct,recruiting,
+Medical,direct,medical_insurance,
+Competition Guarantees (Expenses),direct,guarantees_exp,
+"Facilities, Debt Service, and Equipment",aggregate,facilities_debt_service_lease_rental;equipment_uniforms_supplies,
+Other Expenses,aggregate,other_operating_exp;direct_overhead_admin;fundraising_marketing_promotion;memberships_dues;spirit_groups;sports_camp_exp;student_athlete_meals_nontravel;indirect_institutional_support_exp,KN residual expense bucket
+Excess Transfers Back,direct,transfers_to_institution,
+Total Coaching Severance,direct,severance,
+Total Expenses,summary,total_operating_exp,
