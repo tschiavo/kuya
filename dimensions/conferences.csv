@@ -1,0 +1,96 @@
+unitid,institution_name,conference,conference_group,start_year,end_year
+152080,University of Notre Dame,Independent,FBS Independent,2003,
+217882,Clemson University,ACC,FBS Power,2003,
+198419,Duke University,ACC,FBS Power,2003,
+134097,Florida State University,ACC,FBS Power,2003,
+139755,Georgia Institute of Technology-Main Campus,ACC,FBS Power,2003,
+199193,North Carolina State University at Raleigh,ACC,FBS Power,2003,
+163286,University of Maryland-College Park,ACC,FBS Power,2003,2014
+199120,University of North Carolina at Chapel Hill,ACC,FBS Power,2003,
+234076,University of Virginia-Main Campus,ACC,FBS Power,2003,
+199847,Wake Forest University,ACC,FBS Power,2003,
+135726,University of Miami,ACC,FBS Power,2005,
+233921,Virginia Polytechnic Institute and State University,ACC,FBS Power,2005,
+164924,Boston College,ACC,FBS Power,2006,
+196413,Syracuse University,ACC,FBS Power,2014,
+215293,University of Pittsburgh-Pittsburgh Campus,ACC,FBS Power,2014,
+157289,University of Louisville,ACC,FBS Power,2015,
+228246,Southern Methodist University,ACC,FBS Power,2025,
+243744,Stanford University,ACC,FBS Power,2025,
+110635,University of California-Berkeley,ACC,FBS Power,2025,
+223232,Baylor University,Big 12,FBS Power,2003,
+153603,Iowa State University,Big 12,FBS Power,2003,
+155399,Kansas State University,Big 12,FBS Power,2003,
+207388,Oklahoma State University-Main Campus,Big 12,FBS Power,2003,
+228723,Texas A&M University-College Station,Big 12,FBS Power,2003,2012
+229115,Texas Tech University,Big 12,FBS Power,2003,
+228778,The University of Texas at Austin,Big 12,FBS Power,2003,2024
+126614,University of Colorado Boulder,Big 12,FBS Power,2003,2011
+155317,University of Kansas,Big 12,FBS Power,2003,
+178396,University of Missouri-Columbia,Big 12,FBS Power,2003,2012
+181464,University of Nebraska-Lincoln,Big 12,FBS Power,2003,2011
+207500,University of Oklahoma-Norman Campus,Big 12,FBS Power,2003,2024
+228875,Texas Christian University,Big 12,FBS Power,2013,
+238032,West Virginia University,Big 12,FBS Power,2013,
+230038,Brigham Young University,Big 12,FBS Power,2024,
+132903,University of Central Florida,Big 12,FBS Power,2024,
+201885,University of Cincinnati-Main Campus,Big 12,FBS Power,2024,
+225511,University of Houston,Big 12,FBS Power,2024,
+104151,Arizona State University Campus Immersion,Big 12,FBS Power,2025,
+104179,University of Arizona,Big 12,FBS Power,2025,
+126614,University of Colorado Boulder,Big 12,FBS Power,2025,
+230764,University of Utah,Big 12,FBS Power,2025,
+151351,Indiana University-Bloomington,Big Ten,FBS Power,2003,
+171100,Michigan State University,Big Ten,FBS Power,2003,
+147767,Northwestern University,Big Ten,FBS Power,2003,
+204796,Ohio State University-Main Campus,Big Ten,FBS Power,2003,
+214777,Pennsylvania State University-Main Campus,Big Ten,FBS Power,2003,
+243780,Purdue University-Main Campus,Big Ten,FBS Power,2003,
+145637,University of Illinois Urbana-Champaign,Big Ten,FBS Power,2003,
+153658,University of Iowa,Big Ten,FBS Power,2003,
+170976,University of Michigan-Ann Arbor,Big Ten,FBS Power,2003,
+174066,University of Minnesota-Twin Cities,Big Ten,FBS Power,2003,
+240444,University of Wisconsin-Madison,Big Ten,FBS Power,2003,
+181464,University of Nebraska-Lincoln,Big Ten,FBS Power,2012,
+186380,Rutgers University-New Brunswick,Big Ten,FBS Power,2015,
+163286,University of Maryland-College Park,Big Ten,FBS Power,2015,
+110662,University of California-Los Angeles,Big Ten,FBS Power,2025,
+209551,University of Oregon,Big Ten,FBS Power,2025,
+123961,University of Southern California,Big Ten,FBS Power,2025,
+236948,University of Washington-Seattle Campus,Big Ten,FBS Power,2025,
+104151,Arizona State University Campus Immersion,Pac-12,FBS Power,2003,2024
+209542,Oregon State University,Pac-12,FBS Power,2003,
+243744,Stanford University,Pac-12,FBS Power,2003,2024
+104179,University of Arizona,Pac-12,FBS Power,2003,2024
+110635,University of California-Berkeley,Pac-12,FBS Power,2003,2024
+110662,University of California-Los Angeles,Pac-12,FBS Power,2003,2024
+209551,University of Oregon,Pac-12,FBS Power,2003,2024
+123961,University of Southern California,Pac-12,FBS Power,2003,2024
+236948,University of Washington-Seattle Campus,Pac-12,FBS Power,2003,2024
+236939,Washington State University,Pac-12,FBS Power,2003,
+126614,University of Colorado Boulder,Pac-12,FBS Power,2012,2024
+230764,University of Utah,Pac-12,FBS Power,2012,2024
+100858,Auburn University,SEC,FBS Power,2003,
+159391,Louisiana State University and Agricultural & Mechanical College,SEC,FBS Power,2003,
+176080,Mississippi State University,SEC,FBS Power,2003,
+100751,The University of Alabama,SEC,FBS Power,2003,
+221759,The University of Tennessee-Knoxville,SEC,FBS Power,2003,
+106397,University of Arkansas,SEC,FBS Power,2003,
+134130,University of Florida,SEC,FBS Power,2003,
+139959,University of Georgia,SEC,FBS Power,2003,
+157085,University of Kentucky,SEC,FBS Power,2003,
+176017,University of Mississippi,SEC,FBS Power,2003,
+218663,University of South Carolina-Columbia,SEC,FBS Power,2003,
+221999,Vanderbilt University,SEC,FBS Power,2003,
+228723,Texas A&M University-College Station,SEC,FBS Power,2013,
+178396,University of Missouri-Columbia,SEC,FBS Power,2013,
+228778,The University of Texas at Austin,SEC,FBS Power,2025,
+207500,University of Oklahoma-Norman Campus,SEC,FBS Power,2025,
+217156,Brown University,Ivy League,FCS Ivy,2003,
+190150,Columbia University in the City of New York,Ivy League,FCS Ivy,2003,
+190415,Cornell University,Ivy League,FCS Ivy,2003,
+182670,Dartmouth College,Ivy League,FCS Ivy,2003,
+166027,Harvard University,Ivy League,FCS Ivy,2003,
+186131,Princeton University,Ivy League,FCS Ivy,2003,
+215062,University of Pennsylvania,Ivy League,FCS Ivy,2003,
+130794,Yale University,Ivy League,FCS Ivy,2003,
