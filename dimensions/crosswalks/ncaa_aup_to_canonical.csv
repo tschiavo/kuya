@@ -1,0 +1,50 @@
+section,normalized_label,canonical_code
+revenue,ticket sales,ticket_sales
+revenue,direct state or other government support,direct_government_support
+revenue,student fees,student_fees
+revenue,direct institutional support,direct_institutional_support
+revenue,less transfers to institution,transfers_to_institution
+revenue,indirect institutional support,indirect_institutional_support
+revenue,indirect institutional support athletic facilities debt service lease and rental fees,indirect_inst_support_facilities
+revenue,guarantees,guarantees_rev
+revenue,contributions,contributions
+revenue,in kind,in_kind
+revenue,compensation and benefits provided by a third party,third_party_compensation_rev
+revenue,media rights,media_rights
+revenue,ncaa distributions,ncaa_distributions
+revenue,conference distributions nonmedia and nonfootball bowl,conference_distributions
+revenue,conference distributions of football bowl generated revenue,conference_distributions_football_bowl
+revenue,program sales concessions novelty sales and parking,program_concessions_parking
+revenue,royalties licensing advertisements and sponsorships,royalties_licensing_sponsorship
+revenue,sports camp revenues,sports_camp_rev
+revenue,athletics restricted endowment and investment income,endowment_investment_income
+revenue,other operating revenue,other_operating_rev
+revenue,football bowl revenues,football_bowl_rev
+revenue,total operating revenues,total_operating_rev
+expense,athletic student aid,athletic_student_aid
+expense,guarantees,guarantees_exp
+expense,coaching salaries benefits and bonuses paid by the university and related entities,coaching_salaries_university
+expense,coaching salaries benefits and bonuses paid by a third party,coaching_salaries_third_party
+expense,support staff administrative compensation benefits and bonuses paid by the university and related entities,support_staff_comp_university
+expense,support staff administrative compensation benefits and bonuses paid by third party,support_staff_comp_third_party
+expense,support staff administrative compensation benefits and bonuses paid by a third party,support_staff_comp_third_party
+expense,severance payments,severance
+expense,recruiting,recruiting
+expense,team travel,team_travel
+expense,sports equipment uniforms and supplies,equipment_uniforms_supplies
+expense,game expenses,game_expenses
+expense,fund raising marketing and promotion,fundraising_marketing_promotion
+expense,sports camp expenses,sports_camp_exp
+expense,spirit groups,spirit_groups
+expense,athletic facilities debt service leases and rental fees,facilities_debt_service_lease_rental
+expense,direct overhead and administrative expenses,direct_overhead_admin
+expense,indirect institutional support,indirect_institutional_support_exp
+expense,medical expenses and insurance,medical_insurance
+expense,memberships and dues,memberships_dues
+expense,student athlete meals nontravel,student_athlete_meals_nontravel
+expense,other operating expenses and transfers to institution,other_operating_exp
+expense,football bowl expenses,football_bowl_exp
+expense,football bowl expenses coaching compensation bonuses,football_bowl_coaching_comp
+expense,institutional nil revenue share,nil_revenue_share
+expense,total operating expenses,total_operating_exp
+any,excess deficiency of revenues over under expenses,excess_deficiency
