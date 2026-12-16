@@ -54,11 +54,22 @@ def _load_manifest() -> dict:
 
 
 def _member(zf: zipfile.ZipFile, needle: str) -> str | None:
-    for n in zf.namelist():
-        base = n.split("/")[-1].lower()
-        if base.endswith(".xlsx") and needle in base:
-            return n
+    """Find the spreadsheet member whose base name contains `needle`.
+
+    Prefers modern .xlsx (2012-13+) but falls back to legacy .xls (2005-06
+    through 2011-12), which carry the same column schema on their first sheet.
+    """
+    candidates = [n for n in zf.namelist() if needle in n.split("/")[-1].lower()]
+    for ext in (".xlsx", ".xls"):
+        for n in candidates:
+            if n.split("/")[-1].lower().endswith(ext):
+                return n
     return None
+
+
+def _read_table(zf: zipfile.ZipFile, member: str) -> pd.DataFrame:
+    engine = "openpyxl" if member.lower().endswith(".xlsx") else "xlrd"
+    return pd.read_excel(io.BytesIO(zf.read(member)), engine=engine)
 
 
 def _write_partition(df: pd.DataFrame, table: str, year: int) -> int:
@@ -87,8 +98,8 @@ def normalize_year(year: int) -> dict:
                 f"Expected instLevel.xlsx and schools.xlsx in {zip_path.name}; "
                 f"found {[n for n in zf.namelist() if n.lower().endswith('.xlsx')]}"
             )
-        inst = pd.read_excel(io.BytesIO(zf.read(inst_name)), engine="openpyxl")
-        sport = pd.read_excel(io.BytesIO(zf.read(sport_name)), engine="openpyxl")
+        inst = _read_table(zf, inst_name)
+        sport = _read_table(zf, sport_name)
 
     prov = dict(source=SOURCE, survey_year=year, academic_year=academic_year,
                 ingested_at=ingested_at)
@@ -115,12 +126,21 @@ def normalize(years: list[int] | None = None) -> list[dict]:
     have = sorted(int(v["year"]) for v in manifest.values())
     if years is None:
         years = [have[-1]]
-    results = []
+    results, failed = [], []
     for y in years:
         if y not in have:
             logger.warning(f"  ⚠ year {y} not in bronze (have {have}); skipping")
             continue
-        results.append(normalize_year(y))
+        try:
+            results.append(normalize_year(y))
+        except Exception as e:  # noqa: BLE001 - one bad year must not abort the rest
+            logger.warning(f"  ⚠ year {y} skipped: {e}")
+            failed.append(y)
+    if failed:
+        logger.warning(
+            f"Skipped {len(failed)} year(s) with an unsupported layout: {failed}. "
+            "These predate the standardized EADA schema and need a dedicated parser."
+        )
     return results
 
 
