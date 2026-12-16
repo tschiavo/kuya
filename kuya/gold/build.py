@@ -67,7 +67,7 @@ def build_fact_line_item(con: duckdb.DuckDBPyConnection) -> None:
         CREATE OR REPLACE TABLE fact_line_item AS
         SELECT f.unitid, f.fiscal_year, f.source, f.line_item,
                m.category AS line_category, m.label AS line_label,
-               f."column" AS scope, f.amount, f.doc_id
+               f."column" AS scope, f.amount, f.reconciled, f.doc_id
         FROM read_parquet('{g}', union_by_name=true) f
         LEFT JOIN read_csv_auto('{tax}') m ON f.line_item = m.code
     """)
@@ -126,17 +126,25 @@ def build_serving_views(con: duckdb.DuckDBPyConnection) -> None:
     tables = {r[0] for r in con.sql("SHOW TABLES").fetchall()}
 
     if "fact_line_item" in tables:
-        # Panel: institution-year top-line totals (from AUP canonical totals).
+        # Extraction QA — one row per report, so coverage/trust is visible.
+        con.execute("""
+            CREATE OR REPLACE VIEW v_extraction_qa AS
+            SELECT f.unitid, i.institution_name, f.fiscal_year, f.source,
+                   f.reconciled, count(*) AS fact_rows, any_value(f.doc_id) AS doc_id
+            FROM fact_line_item f
+            LEFT JOIN dim_institution i USING (unitid)
+            GROUP BY 1,2,3,4,5
+        """)
+        # Panel + rankings surface ONLY reconciled extractions (numbers that tie out).
         con.execute("""
             CREATE OR REPLACE VIEW v_institution_year_totals AS
             SELECT unitid, fiscal_year, source,
                    MAX(amount) FILTER (WHERE line_item='total_operating_rev') AS total_revenue,
                    MAX(amount) FILTER (WHERE line_item='total_operating_exp') AS total_expense,
                    MAX(amount) FILTER (WHERE line_item='excess_deficiency')  AS excess_deficiency
-            FROM fact_line_item WHERE scope='total'
+            FROM fact_line_item WHERE scope='total' AND reconciled
             GROUP BY 1,2,3
         """)
-        # Cross-section rankings by any canonical line item within a year.
         con.execute("""
             CREATE OR REPLACE VIEW v_line_item_rankings AS
             SELECT f.fiscal_year, f.line_item, f.line_label, f.unitid,
@@ -145,9 +153,9 @@ def build_serving_views(con: duckdb.DuckDBPyConnection) -> None:
                                 ORDER BY f.amount DESC) AS rnk
             FROM fact_line_item f
             LEFT JOIN dim_institution i USING (unitid)
-            WHERE f.scope='total'
+            WHERE f.scope='total' AND f.reconciled
         """)
-        logger.info("  views: v_institution_year_totals, v_line_item_rankings")
+        logger.info("  views: v_extraction_qa, v_institution_year_totals, v_line_item_rankings")
 
 
 def build(sources: list[str]) -> None:

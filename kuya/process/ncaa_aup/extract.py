@@ -142,7 +142,8 @@ def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) ->
 
 def validate(df: pd.DataFrame) -> dict:
     """Reconciliation invariants; returns a report (amounts in dollars)."""
-    tot = df[df["column"] == "total"].set_index("line_item")["amount"]
+    totals = df[df["column"] == "total"]
+    tot = totals.groupby("line_item")["amount"].sum()  # robust to duplicate rows
 
     def g(code):
         return float(tot.get(code, 0.0))
@@ -172,13 +173,27 @@ def validate(df: pd.DataFrame) -> dict:
     return checks
 
 
+# The three money identities gate whether an extraction is trustworthy enough to
+# promote into gold. (sport_split is a quality signal, not a gate: many schools
+# report a total column only.)
+GATE_CHECKS = ("rev_items_sum_vs_total", "exp_items_sum_vs_total", "excess_identity")
+
+
 def process_doc(row) -> dict | None:
     unitid, fy = int(row.unitid), int(row.fiscal_year)
-    logger.info(f"Extracting {row.institution_name or unitid} FY{fy}  (doc {row.doc_id})")
+    name = row.institution_name or unitid
+    logger.info(f"Extracting {name} FY{fy}  (doc {row.doc_id})")
     df = extract_doc(row.storage_uri, unitid, fy, row.doc_id)
     if df.empty:
         logger.warning("    ⚠ no schedule rows extracted")
-        return None
+        return {"doc_id": row.doc_id, "unitid": unitid, "fiscal_year": fy,
+                "institution_name": name, "rows": 0, "reconciled": False,
+                "failed": ["no_rows"]}
+
+    report = validate(df)
+    failed = [k for k in GATE_CHECKS if not report[k][2]]
+    reconciled = not failed
+    df["reconciled"] = reconciled  # per-doc QA flag carried on every row
 
     out_dir = SILVER_AUP / "facts" / f"unitid={unitid}" / f"fiscal_year={fy}"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -187,14 +202,15 @@ def process_doc(row) -> dict | None:
     set_extracted_uri(row.doc_id, str(out_path))
 
     n_items = df[df["column"] == "total"]["line_item"].nunique()
-    n_sport = (df["column"].isin(SPORT_COLUMNS)).sum()
+    n_sport = int((df["column"].isin(SPORT_COLUMNS)).sum())
     logger.info(f"    {len(df)} rows ({n_items} line items, {n_sport} sport cells) → {out_path}")
-    report = validate(df)
-    for name, (got, expected, ok) in report.items():
+    for cname, (got, expected, ok) in report.items():
         mark = "✓" if ok else "✗"
         detail = "" if got is None else f"  {got:,.0f} vs {expected:,.0f}"
-        logger.info(f"    [{mark}] {name}{detail}")
-    return {"doc_id": row.doc_id, "rows": len(df), "validation": report}
+        logger.info(f"    [{mark}] {cname}{detail}")
+    return {"doc_id": row.doc_id, "unitid": unitid, "fiscal_year": fy,
+            "institution_name": name, "rows": len(df),
+            "reconciled": reconciled, "failed": failed}
 
 
 def run(doc_id: str | None = None) -> list[dict]:
@@ -205,7 +221,17 @@ def run(doc_id: str | None = None) -> list[dict]:
     if idx.empty:
         logger.warning("No NCAA AUP documents in the index; fetch first.")
         return []
-    return [r for r in (process_doc(row) for row in idx.itertuples()) if r]
+    results = [r for r in (process_doc(row) for row in idx.itertuples()) if r]
+
+    ok = [r for r in results if r["reconciled"]]
+    logger.info("\n=== AUP extraction coverage ===")
+    logger.info(f"  reconciled: {len(ok)}/{len(results)} reports")
+    for r in sorted(results, key=lambda r: (not r["reconciled"], r["institution_name"])):
+        mark = "✓" if r["reconciled"] else "✗"
+        why = "" if r["reconciled"] else f"  ({', '.join(r['failed'])})"
+        logger.info(f"  [{mark}] {r['institution_name']} FY{r['fiscal_year']}"
+                    f"  {r['rows']} rows{why}")
+    return results
 
 
 def main() -> None:
