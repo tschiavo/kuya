@@ -127,3 +127,9 @@ expense,subtotal operating expenses,total_operating_exp
 revenue,in kind contributions,in_kind
 revenue,conference distributions,conference_distributions
 expense,membership and dues,memberships_dues
+expense,ncaa post season nonfootball expenses,postseason_nonfootball_exp
+expense,coaching compensation bonuses,postseason_nonfootball_coaching_comp
+expense,settlement,ncaa_host_expense_settlements
+expense,enhanced education benefits,enhanced_educational_benefits
+expense,athletics student aid,athletic_student_aid
+expense,bonuses paid by the university and related entities,support_staff_comp_university

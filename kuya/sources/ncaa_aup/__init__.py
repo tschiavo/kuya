@@ -144,4 +144,39 @@ REPORTS = [
      "url": "https://www.wisconsin.edu/regents/download/meeting_materials/2026_meeting_materials/Meeting-Book---UW-System-Board-of-Regents-Meeting-(June-4-5,-2026).pdf"},
     {"unitid": 240277, "fiscal_year": 2023, "institution_name": "University of Wisconsin-Green Bay", "doc_type": _D,
      "url": "https://www.wisconsin.edu/regents/download/meeting_materials/2024_meeting_materials/Meeting-Book---Audit-Committee-(December-5,-2024).pdf"},
+
+    # Known-but-unfetchable leads (host WAF returns 403 to automated clients —
+    # a browser or a different network should succeed; standalone combined
+    # Schedule in each case):
+    #   Clemson FY2018, Winthrop FY2013, South Carolina State FY2013 — SC State
+    #     Library repo (dc.statelibrary.sc.gov/server/api/core/bitstreams/<uuid>/content)
+    #   Oklahoma State-Main FY2021 — adminfinance.okstate.edu/site-files/documents/
+    #     financial-statements/2021-athletics-ncaa-aup.pdf
+
+    # --- Other standalone institutional postings ---
+    {"unitid": 122755, "fiscal_year": 2020, "institution_name": "San Jose State University", "doc_type": _D,
+     "url": "https://storage.googleapis.com/san-jose-state-prod/2023/06/21/xTkZQLOoSIJ7Q8cJoFcc3OHgdLS7E41bvmR1Dui5.pdf"},
+    {"unitid": 170976, "fiscal_year": 2015, "institution_name": "University of Michigan-Ann Arbor", "doc_type": _D,
+     "url": "https://regents.umich.edu/files/meetings/02-16/2016-02-IX-1.pdf"},
+
+    # --- NSHE Board of Regents annual athletics report (combined Statement
+    #     reproduced in the packet; no independent-accountant wrapper) ---
+    {"unitid": 182281, "fiscal_year": 2023, "institution_name": "University of Nevada-Las Vegas", "doc_type": _D,
+     "url": "https://nshe.nevada.edu/wp-content/uploads/file/BoardOfRegents/Agendas/2024/03-mar-mtgs/supp-mat/BOR20a.pdf"},
+    {"unitid": 182290, "fiscal_year": 2023, "institution_name": "University of Nevada-Reno", "doc_type": _D,
+     "url": "https://nshe.nevada.edu/wp-content/uploads/file/BoardOfRegents/Agendas/2024/03-mar-mtgs/supp-mat/BOR20b.pdf"},
+
+    # --- Minnesota Board of Regents audit docket (CLA AUP, Exhibit A) ---
+    {"unitid": 174066, "fiscal_year": 2024, "institution_name": "University of Minnesota-Twin Cities", "doc_type": _D,
+     "url": "https://regents.umn.edu/sites/regents.umn.edu/files/2025-02/docket-aud-feb2025.pdf"},
+
+    # --- Additional years for schools already in the registry ---
+    {"unitid": 157085, "fiscal_year": 2024, "institution_name": "University of Kentucky", "doc_type": _D,
+     "url": "https://www.uky.edu/trustees/sites/www.uky.edu.trustees/files/FY%202023-24%20Agreed%20Upon%20Procedures.pdf"},
+    {"unitid": 157085, "fiscal_year": 2025, "institution_name": "University of Kentucky", "doc_type": _D,
+     "url": "https://www.uky.edu/trustees/sites/www.uky.edu.trustees/files/2025%20-%20University%20of%20Kentucky%20NCAA%20.pdf"},
+    {"unitid": 217819, "fiscal_year": 2025, "institution_name": "College of Charleston", "doc_type": _D,
+     "url": "https://charleston.edu/controller/files/financial-reports/ncaa-2025.pdf"},
+    {"unitid": 179566, "fiscal_year": 2025, "institution_name": "Missouri State University-Springfield", "doc_type": _D,
+     "url": "https://www.missouristate.edu/FinancialServices/_Files/2025MSU_AUP.pdf"},
 ]
