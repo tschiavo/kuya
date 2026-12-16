@@ -51,11 +51,10 @@ def norm(s: str) -> str:
 
 
 def _is_value(tok: str) -> bool:
-    if tok == "$":
+    if tok in ("$", "-"):
         return True
-    if tok == "-":
-        return True
-    return bool(NUM_RE.match(tok)) and any(c.isdigit() for c in tok)
+    t = tok.lstrip("$")  # some templates glue '$' to the number ("$174,485,648")
+    return bool(NUM_RE.match(t)) and any(c.isdigit() for c in t)
 
 
 def _parse_num(tok: str) -> float:
@@ -87,55 +86,163 @@ def _group_rows(words: list[dict], tol: float = 3.0) -> list[list[dict]]:
     return rows
 
 
+_FRAG_RE = re.compile(r"^\(?-?[\d,.]*\)?$")
+
+
+def _is_frag(tok: str) -> bool:
+    """A numeric fragment (no '$'): digits/commas/parens/dot."""
+    return bool(_FRAG_RE.match(tok)) and any(c.isdigit() for c in tok)
+
+
+def _reassemble(row: list[dict], gap: float = 2.5) -> list[dict]:
+    """Merge numeric fragments pdfplumber split apart (e.g. '1' + '9,226,511'
+    whose boxes touch) back into one token, so '$ 1 9,226,511' -> 19,226,511."""
+    out: list[dict] = []
+    for w in row:
+        if out and _is_frag(w["text"]) and _is_frag(out[-1]["text"]) \
+                and w["x0"] - out[-1]["x1"] < gap:
+            out[-1] = {**out[-1], "text": out[-1]["text"] + w["text"], "x1": w["x1"]}
+        else:
+            out.append(dict(w))
+    return out
+
+
+# Section prefixes (case-insensitive, on the RAW label): "operating revenues",
+# "revenues:", "operating expenses", "expenditures" — possibly glued to item 1.
+_SEC_RE = [
+    ("revenue", re.compile(r"^(operating\s+)?revenues?\b[:\s]*", re.I)),
+    ("expense", re.compile(r"^(operating\s+)?(expenses|expenditures)\b[:\s]*", re.I)),
+]
+
+
+def _section_and_item(raw_label: str) -> tuple[str | None, str]:
+    """From the RAW (original-case) label, detect/strip a section word and a
+    line number; return (section_or_None, normalized_item_label)."""
+    sec = None
+    for s, rx in _SEC_RE:
+        m = rx.match(raw_label)
+        if m:
+            sec, raw_label = s, raw_label[m.end():]
+            break
+    m = re.match(r"^\d+", raw_label)                        # leading line number
+    if m:
+        raw_label = raw_label[m.end():]
+        # only AFTER a line number is a lone uppercase letter a sub-item marker
+        # ("6AIndirect" -> "Indirect"); never strip from "NCAA", "In-Kind", etc.
+        raw_label = re.sub(r"^[A-Z](?=[A-Z])", "", raw_label)
+    return sec, norm(raw_label.strip())
+
+
+def _is_schedule_page(text: str) -> bool:
+    """A schedule page carries a totals line plus statement line items. Revenue
+    and expense halves may sit on separate pages, so accept either half's
+    signature line item (not just the revenue-only 'ticket sales')."""
+    tl = text.lower()
+    has_totals = re.search(r"total\s+(operating\s+)?(revenue|expenditure|expense)", tl)
+    has_items = ("ticket sales" in tl) or ("athletic student aid" in tl)
+    return bool(has_totals and has_items)
+
+
 def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) -> pd.DataFrame:
     import pdfplumber
 
     crosswalk = _load_crosswalk()
     pdf_path = blob_path(storage_uri)
-    records: list[dict] = []
-    section = None
-    unmatched: list[str] = []
 
+    def lookup(sec, lab):
+        return crosswalk.get((sec, lab)) or crosswalk.get(("any", lab))
+
+    # Phase 1: collect (section, item, values) for every row on schedule pages.
+    raw_rows: list[dict] = []
     with pdfplumber.open(pdf_path) as pdf:
         for page in pdf.pages:
-            text = (page.extract_text() or "").lower()
-            if "operating revenues" not in text or "total operating" not in text:
+            text = page.extract_text() or ""
+            if not _is_schedule_page(text):
                 continue
-            for row in _group_rows(page.extract_words()):
-                toks = [w["text"] for w in row]
-                # label = tokens before the first value token
-                first_val = next((i for i, t in enumerate(toks) if _is_value(t)), len(toks))
-                label = norm(" ".join(toks[:first_val]))
-                values = [_parse_num(t) for t in toks if _is_value(t) and t != "$"]
+            for raw in _group_rows(page.extract_words()):
+                toks = [w["text"] for w in _reassemble(raw)]
+                # Values are the trailing run of numeric/$ tokens; the label is
+                # everything left of it (so a '-' inside "Less - Transfers" stays
+                # in the label instead of truncating it).
+                j = len(toks)
+                while j > 0 and _is_value(toks[j - 1]):
+                    j -= 1
+                values = [_parse_num(t) for t in toks[j:] if t != "$"]
+                sec, item = _section_and_item(" ".join(toks[:j]))
+                raw_rows.append({"sec": sec, "item": item, "vals": values})
 
-                if label in ("operating revenues",):
-                    section = "revenue"
-                    continue
-                if label in ("operating expenses",):
-                    section = "expense"
-                    continue
-                if not label or not values:
-                    continue
+    # Phase 2: merge wrapped line items. A value-less, non-header row is a label
+    # continuation: attach it to the previous row if that row has values (label
+    # wrapped downward), else keep it to prepend to the next value row (upward).
+    def maps(lab):
+        return bool(lookup("revenue", lab) or lookup("expense", lab) or lookup("any", lab))
 
-                code = crosswalk.get((section, label)) or crosswalk.get(("any", label))
-                if code is None:
-                    if len(values) >= 3:  # a data-looking row we couldn't map
-                        unmatched.append(label)
-                    continue
+    rows: list[dict] = []
+    for r in raw_rows:
+        is_header = r["sec"] is not None and not r["item"]
+        if r["vals"] or is_header:
+            rows.append(r)
+        elif not r["item"]:
+            continue  # blank line
+        elif rows and rows[-1]["vals"] and not maps(rows[-1]["item"]):
+            # downward wrap: prev row's label was truncated and doesn't map yet
+            rows[-1]["item"] = f'{rows[-1]["item"]} {r["item"]}'.strip()
+        else:
+            rows.append(r)  # leading-wrap fragment (Phase 3 prepends) or footer
 
-                total = values[-1]
-                row_sections = "summary" if code in (
-                    "total_operating_rev", "total_operating_exp", "excess_deficiency") else section
-                base = dict(unitid=unitid, fiscal_year=fiscal_year, source=SOURCE,
-                            line_item=code, line_section=row_sections, doc_id=doc_id)
-                records.append({**base, "column": "total", "amount": total})
-                if len(values) == len(SPORT_COLUMNS) + 1:
-                    for col, val in zip(SPORT_COLUMNS, values[:-1]):
-                        records.append({**base, "column": col, "amount": val})
+    # Phase 3: track section, rescue leading wraps, map to canonical, emit.
+    records: list[dict] = []
+    section = None
+    pending = None
+    unmatched: list[str] = []
+    for r in rows:
+        if r["sec"] is not None:
+            section = r["sec"]
+            if not r["item"]:
+                pending = None
+                continue
+        if not r["vals"]:
+            pending = r["item"] or None
+            continue
+
+        item = r["item"]
+        code = lookup(section, item)
+        if code is None and pending:  # rescue an upward-wrapped line item
+            combo = f"{pending} {item}".strip()
+            if lookup(section, combo):
+                code, item = lookup(section, combo), combo
+        pending = None
+        if code is None:
+            if len(r["vals"]) >= 2 and item:
+                unmatched.append(item)
+            continue
+
+        total = r["vals"][-1]
+        row_sections = "summary" if code in (
+            "total_operating_rev", "total_operating_exp", "excess_deficiency") else section
+        base = dict(unitid=unitid, fiscal_year=fiscal_year, source=SOURCE,
+                    line_item=code, line_section=row_sections, doc_id=doc_id)
+        records.append({**base, "column": "total", "amount": total})
+        # Emit the 6-way sport split only when the six values actually sum to the
+        # Total — a self-check that rejects templates with a different column
+        # count/order or a second (Grand) total column.
+        if len(r["vals"]) == len(SPORT_COLUMNS) + 1 \
+                and abs(sum(r["vals"][:-1]) - total) <= 1.0:
+            for col, val in zip(SPORT_COLUMNS, r["vals"][:-1]):
+                records.append({**base, "column": col, "amount": val})
 
     if unmatched:
         logger.warning(f"    ⚠ {len(unmatched)} unmapped data row(s): {unmatched[:5]}")
     df = pd.DataFrame.from_records(records)
+    if not df.empty:
+        # Some reports print the statement twice (an auditor exhibit + the
+        # management statement). Collapse duplicate cells, keeping the
+        # larger-magnitude value so a footnote stray loses to the real figure.
+        df["_abs"] = df["amount"].abs()
+        df = (df.sort_values("_abs")
+                .drop_duplicates(["line_item", "column", "line_section"], keep="last")
+                .drop(columns="_abs")
+                .reset_index(drop=True))
     df["ingested_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     return df
 

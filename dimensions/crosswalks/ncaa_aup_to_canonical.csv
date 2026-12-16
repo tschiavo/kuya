@@ -51,3 +51,14 @@ expense,football bowl expenses coaching compensation bonuses,football_bowl_coach
 expense,institutional nil revenue share,nil_revenue_share
 expense,total operating expenses,total_operating_exp
 any,excess deficiency of revenues over under expenses,excess_deficiency
+revenue,direct state or other govt support,direct_government_support
+revenue,game guarantees,guarantees_rev
+revenue,comp benefits provided by 3rd party,third_party_compensation_rev
+revenue,compensation and benefits provided by a third party,third_party_compensation_rev
+revenue,indirect institutional support debt service,indirect_inst_support_facilities
+revenue,conference distributions non bowl,conference_distributions
+revenue,conference distributions non media and non bowl,conference_distributions
+revenue,conference distributions non media and non football bowl,conference_distributions
+revenue,conference distributions of bowl generated revenue,conference_distributions_football_bowl
+revenue,royalties licensing advertisement and sponsorships,royalties_licensing_sponsorship
+revenue,athletics restricted endowment and investments income,endowment_investment_income
