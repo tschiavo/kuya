@@ -70,3 +70,49 @@ expense,athletic facilities debt service lease and rental fees,facilities_debt_s
 expense,student athlete meals non travel,student_athlete_meals_nontravel
 any,excess of revenues over expenses,excess_deficiency
 any,net income loss from operations,excess_deficiency
+revenue,ncaa host revenue settlements,ncaa_host_revenue_settlements
+revenue,ncaa distributions and ncaa host revenue settlements,ncaa_distributions
+revenue,total ncaa distributions,ncaa_distributions
+revenue,post season non football ncaa expense reimbursements,postseason_nonfootball_reimbursements
+revenue,post season football expense reimbursements,postseason_football_reimbursements
+revenue,conference distributions non media and non post season,conference_distributions
+revenue,conference distributions nonmedia and nonpost season,conference_distributions
+revenue,conference distributions non media non post season,conference_distributions
+revenue,conference distributions of post season generated revenue,conference_distributions_football_bowl
+revenue,conference distributions and conference distributions of football bowl generated revenue,conference_distributions
+revenue,conference distributions and conference distributions post season generated revenue,conference_distributions
+revenue,conference distributions non media or bowl,conference_distributions
+revenue,program sales concessions,program_concessions_parking
+revenue,athletics restricted end and investments,endowment_investment_income
+revenue,cadet fees,student_fees
+revenue,student activity fees,student_fees
+expense,coaching salaries benefits and bonuses paid by the institution and related entities,coaching_salaries_university
+expense,support staff administrative compensation benefits and bonuses paid by the institution and related entities,support_staff_comp_university
+expense,athletic facility debt service,facilities_debt_service
+expense,athletic facilities debt service,facilities_debt_service
+expense,athletic facility leases and rental fees,facilities_lease_rental
+expense,athletic facilities leases and rental fees,facilities_lease_rental
+expense,athletic facilities debt service leases and rental fee,facilities_debt_service_lease_rental
+expense,facilities debt service leases and rental fee,facilities_debt_service_lease_rental
+expense,debt service lease rental,facilities_debt_service_lease_rental
+expense,enhanced educational benefits alston or other,enhanced_educational_benefits
+expense,direct overhead administrative expenses facilities maintenance and operations,direct_overhead_admin
+expense,post season football expenses,football_bowl_exp
+expense,indirect cost paid to the institution by athletics,indirect_cost_to_institution
+expense,facilities maintenance and operations,facilities_maintenance_operations
+expense,ncaa post season non football expenses,postseason_nonfootball_exp
+expense,post season non football expenses,postseason_nonfootball_exp
+expense,ncaa post season non football expenses coaching compensation bonuses,postseason_nonfootball_coaching_comp
+expense,ncaa non football host expense settlements,ncaa_host_expense_settlements
+expense,athletics facilities debt service,facilities_debt_service
+expense,athletics facilities leases and rental fees,facilities_lease_rental
+expense,indirect costs paid to the institution by athletics,indirect_cost_to_institution
+expense,medical expenses and medical insurance,medical_insurance
+expense,equipment uniforms and supplies,equipment_uniforms_supplies
+revenue,direct state or other governmental support,direct_government_support
+expense,ncaa post season football expenses coaching compensation bonuses,postseason_football_coaching_comp
+revenue,total operating revenue,total_operating_rev
+revenue,other operating revenues,other_operating_rev
+any,excess deficiency of revenues over under exp,excess_deficiency
+revenue,indirect institutional support athletic facilities debt service,indirect_inst_support_facilities
+expense,post season football expenses coaching compensation bonuses,postseason_football_coaching_comp

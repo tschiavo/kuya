@@ -96,12 +96,19 @@ def _is_frag(tok: str) -> bool:
 
 def _reassemble(row: list[dict], gap: float = 2.5) -> list[dict]:
     """Merge numeric fragments pdfplumber split apart (e.g. '1' + '9,226,511'
-    whose boxes touch) back into one token, so '$ 1 9,226,511' -> 19,226,511."""
+    whose boxes touch) back into one token, so '$ 1 9,226,511' -> 19,226,511.
+    Also drop bare '$' currency markers and stitch a lone '(' onto the number
+    that follows it, so a negative printed as '$ ( 998,201)' is recovered as the
+    single value '(998,201)' instead of leaking digits into the row label."""
+    row = [w for w in row if w["text"] != "$"]
     out: list[dict] = []
     for w in row:
-        if out and _is_frag(w["text"]) and _is_frag(out[-1]["text"]) \
+        t = w["text"]
+        if out and out[-1]["text"] == "(":
+            out[-1] = {**out[-1], "text": "(" + t, "x1": w["x1"]}
+        elif out and _is_frag(t) and _is_frag(out[-1]["text"]) \
                 and w["x0"] - out[-1]["x1"] < gap:
-            out[-1] = {**out[-1], "text": out[-1]["text"] + w["text"], "x1": w["x1"]}
+            out[-1] = {**out[-1], "text": out[-1]["text"] + t, "x1": w["x1"]}
         else:
             out.append(dict(w))
     return out

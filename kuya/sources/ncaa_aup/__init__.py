@@ -44,4 +44,66 @@ REPORTS = [
      "url": "https://content.leg.colorado.gov/sites/default/files/documents/audits/2416f-b_csu_ncaa_aup_report-accessible.pdf"},
     {"unitid": 157085, "fiscal_year": 2023, "institution_name": "University of Kentucky", "doc_type": _D,
      "url": "https://www.uky.edu/trustees/sites/www.uky.edu.trustees/files/2023%20UK%20NCAA%20AUP%20Report.pdf"},
+
+    # --- Virginia APA (Auditor of Public Accounts; fiscal year ends June 30) ---
+    {"unitid": 232423, "fiscal_year": 2024, "institution_name": "James Madison University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/7F533345-5149-47EE-961A-52AC1661B972.pdf"},
+    {"unitid": 233921, "fiscal_year": 2025, "institution_name": "Virginia Polytechnic Institute and State University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/48CF3971-CA5E-4EF9-9ACF-593F2DB3DB53.pdf"},
+    {"unitid": 234076, "fiscal_year": 2025, "institution_name": "University of Virginia-Main Campus", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/5AF2BCBD-74C8-430A-95FC-8DB4EAF24D77.pdf"},
+    {"unitid": 232566, "fiscal_year": 2024, "institution_name": "Longwood University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/5A97CEF2-8577-4726-B4C1-2BF68BBC0159.pdf"},
+    {"unitid": 232982, "fiscal_year": 2024, "institution_name": "Old Dominion University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/B5F3BE52-0774-44D0-A05D-AB7068552D68.pdf"},
+    {"unitid": 233277, "fiscal_year": 2024, "institution_name": "Radford University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/0F0A7158-3037-407F-8825-988D8CD17AB6.pdf"},
+    {"unitid": 234085, "fiscal_year": 2025, "institution_name": "Virginia Military Institute", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/E561DF82-9C3A-402B-8353-219A09A959C5.pdf"},
+    {"unitid": 234030, "fiscal_year": 2025, "institution_name": "Virginia Commonwealth University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/42080F95-E517-47F9-BF1A-12E221B3D788.pdf"},
+    {"unitid": 232186, "fiscal_year": 2025, "institution_name": "George Mason University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/589649CC-8BCF-4D88-88E4-EDE054B0EFAF.pdf"},
+    {"unitid": 232937, "fiscal_year": 2025, "institution_name": "Norfolk State University", "doc_type": _D,
+     "url": "https://dlasprodpublic.blob.core.windows.net/apa/524D8670-2642-45EE-8E6D-68A29FC25C40.pdf"},
+    {"unitid": 231624, "fiscal_year": 2025, "institution_name": "William & Mary", "doc_type": _D,
+     "url": "https://www.wm.edu/offices/financialoperations/financialreporting/_documents/2025-wm-ncaa-athletics-report.pdf"},
+
+    # --- Colorado OSA (Office of the State Auditor; fiscal year ends June 30) ---
+    {"unitid": 126614, "fiscal_year": 2025, "institution_name": "University of Colorado Boulder", "doc_type": _D,
+     "url": "https://content.leg.colorado.gov/sites/default/files/documents/audits/2505f-b-university-of-colorado-boulder-ncaa-aup-fy25-accessible.pdf"},
+    {"unitid": 127741, "fiscal_year": 2025, "institution_name": "University of Northern Colorado", "doc_type": _D,
+     "url": "https://content.leg.colorado.gov/sites/default/files/documents/audits/2537F-B-university-of-northern-colorado-ncaa-aup-fy-25-accessible.pdf"},
+
+    # --- UT System (Baker Tilly template; fiscal year ends Aug 31) ---
+    {"unitid": 227368, "fiscal_year": 2025, "institution_name": "The University of Texas Rio Grande Valley", "doc_type": _D,
+     "url": "https://www.utsystem.edu/sites/default/files/documents/ut-system-reports/2026/utrgv-ncaa-agreed-upon-procedures-report/utrgv-ncaa-agreed-upon-procedures-report.pdf"},
+    {"unitid": 228431, "fiscal_year": 2024, "institution_name": "Stephen F Austin State University", "doc_type": _D,
+     "url": "https://www.utsystem.edu/sites/default/files/documents/ut-system-reports/2025/sfa-ncaa-agreed-upon-procedures-report/sfa-ncaa-agreed-upon-procedures-report.pdf"},
+
+    # --- South Carolina (fiscal year ends June 30) ---
+    {"unitid": 218663, "fiscal_year": 2025, "institution_name": "University of South Carolina-Columbia", "doc_type": _D,
+     "url": "https://sc.edu/about/offices_and_divisions/controller/documents/usc_columbia_ncaa_aup_report_2025.pdf"},
+    {"unitid": 218742, "fiscal_year": 2025, "institution_name": "University of South Carolina-Upstate", "doc_type": _D,
+     "url": "https://sc.edu/about/offices_and_divisions/controller/documents/usc_upstate_ncaa_aup_report_2025.pdf"},
+    {"unitid": 217864, "fiscal_year": 2025, "institution_name": "Citadel Military College of South Carolina", "doc_type": _D,
+     "url": "https://www.citadel.edu/fins/wp-content/uploads/sites/140/2026/01/FY25_NCAA_AUP.pdf"},
+    {"unitid": 218724, "fiscal_year": 2025, "institution_name": "Coastal Carolina University", "doc_type": _D,
+     "url": "https://www.coastal.edu/media/2024siteassets/contentassets/documents/financeandadministration/reports/athleticsprogramreports/CoastalCarolinaUniversity'sAthleticDepartment2025AUPReport.pdf"},
+
+    # --- Connecticut APA (fiscal year ends June 30) ---
+    {"unitid": 128771, "fiscal_year": 2024, "institution_name": "Central Connecticut State University", "doc_type": _D,
+     "url": "https://www.ccsu.edu/sites/default/files/2026-01/Central-NCAA_20260127_FY2024.pdf"},
+    {"unitid": 129020, "fiscal_year": 2023, "institution_name": "University of Connecticut", "doc_type": _D,
+     "url": "https://wp.cga.ct.gov/apa/wp-content/cgacustom/reports/FullReports/University%20of%20Connecticut%20FULL_20250616_FY2022,2023.pdf"},
+
+    # --- Other institutional postings (fiscal year ends June 30) ---
+    {"unitid": 179566, "fiscal_year": 2024, "institution_name": "Missouri State University-Springfield", "doc_type": _D,
+     "url": "https://www.missouristate.edu/FinancialServices/_Files/MSU-NCAA-AUP-Final-FY24.pdf"},
+    {"unitid": 235097, "fiscal_year": 2024, "institution_name": "Eastern Washington University", "doc_type": _D,
+     "url": "https://inside.ewu.edu/financialservices/wp-content/uploads/sites/44/2025/02/OOC-Final-Signed-Athletics-AUP-Report-FY24.pdf"},
+    {"unitid": 187985, "fiscal_year": 2025, "institution_name": "University of New Mexico-Main Campus", "doc_type": _D,
+     "url": "https://athleticscontracts.unm.edu/ncaa-financial-reports/fy25-ncaa-report.pdf"},
+    {"unitid": 187985, "fiscal_year": 2024, "institution_name": "University of New Mexico-Main Campus", "doc_type": _D,
+     "url": "https://athleticscontracts.unm.edu/ncaa-financial-reports/fy24-ncaa-report.pdf"},
 ]
