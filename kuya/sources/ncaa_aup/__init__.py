@@ -9,7 +9,7 @@ institution, stored in the document store, and extracted to canonical facts.
 # Add entries as {unitid, fiscal_year, institution_name, url, doc_type}.
 REPORTS = [
     {
-        "unitid": 228787,
+        "unitid": 229027,
         "fiscal_year": 2024,
         "institution_name": "The University of Texas at San Antonio",
         "doc_type": "ncaa_aup",

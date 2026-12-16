@@ -18,6 +18,8 @@ data/bronze/**
 !data/bronze/**/manifest.json
 # Silver = normalized parquet (regenerable from bronze). Excluded.
 data/silver/**
+# Gold = serving layer (DuckDB db + exports), regenerable from silver. Excluded.
+data/gold/**
 # Document store blobs (PDFs etc.). Excluded; the documents index is tracked.
 data/documents/blobs/**
 
