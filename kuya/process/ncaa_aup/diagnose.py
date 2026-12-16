@@ -33,6 +33,7 @@ from kuya.process.ncaa_aup.extract import (
     _load_crosswalk,
     _parse_emitted,
     extract_doc,
+    is_mfrs_export,
     validate,
 )
 
@@ -43,7 +44,7 @@ logger = logging.getLogger(__name__)
 def diagnose_doc(row, crosswalk: dict, show_all: bool) -> bool:
     """Print a mapping/gap report for one doc. Returns True if it reconciles."""
     name = row.institution_name or row.unitid
-    emitted = _parse_emitted(blob_path(row.storage_uri), crosswalk)
+    pdf_path = blob_path(row.storage_uri)
 
     df = extract_doc(row.storage_uri, int(row.unitid), int(row.fiscal_year), row.doc_id)
     report = validate(df) if not df.empty else {}
@@ -51,26 +52,41 @@ def diagnose_doc(row, crosswalk: dict, show_all: bool) -> bool:
     reconciled = bool(report) and not failed
 
     mark = "✓" if reconciled else "✗"
-    logger.info(f"\n=== [{mark}] {name} FY{row.fiscal_year}  (doc {row.doc_id}) ===")
-    if not emitted:
-        logger.info("  no schedule rows parsed — check _is_schedule_page / this is a scan")
-        return reconciled
+    mfrs = is_mfrs_export(pdf_path)
+    tag = "  [MFRS export — mapped by category ID]" if mfrs else ""
+    logger.info(f"\n=== [{mark}] {name} FY{row.fiscal_year}  (doc {row.doc_id}){tag} ===")
 
-    unmapped = [e for e in emitted if e["code"] is None and e["item"]]
-    logger.info(f"  {len(emitted)} value rows parsed, {len(unmapped)} UNMAPPED")
-    for e in unmapped:
-        total = e["vals"][-1] if e["vals"] else 0.0
-        nvals = len(e["vals"])
-        logger.info(f"    [{e['section'] or 'any':<7}] {e['item']!r}"
-                    f"  total={total:,.0f}  ({nvals} vals)")
-    if show_all:
-        logger.info("  --- mapped ---")
-        for e in emitted:
-            if e["code"] is None:
-                continue
+    if mfrs:
+        # MFRS is ID-mapped, so there is no label-matching to triage; show the
+        # mapped facts (and reconciliation below).
+        if df.empty:
+            logger.info("  no MFRS categories parsed")
+        else:
+            tot = df[df["column"] == "total"]
+            logger.info(f"  {len(tot)} categories mapped")
+            if show_all:
+                for r in tot.sort_values("amount", ascending=False).itertuples():
+                    logger.info(f"    {r.line_item:<34} [{r.line_section:<7}] {r.amount:,.0f}")
+    else:
+        emitted = _parse_emitted(pdf_path, crosswalk)
+        if not emitted:
+            logger.info("  no schedule rows parsed — check _is_schedule_page / this is a scan")
+            return reconciled
+        unmapped = [e for e in emitted if e["code"] is None and e["item"]]
+        logger.info(f"  {len(emitted)} value rows parsed, {len(unmapped)} UNMAPPED")
+        for e in unmapped:
             total = e["vals"][-1] if e["vals"] else 0.0
-            logger.info(f"    {e['code']:<34} [{e['section'] or 'any':<7}] "
-                        f"{e['item']!r}  total={total:,.0f}")
+            nvals = len(e["vals"])
+            logger.info(f"    [{e['section'] or 'any':<7}] {e['item']!r}"
+                        f"  total={total:,.0f}  ({nvals} vals)")
+        if show_all:
+            logger.info("  --- mapped ---")
+            for e in emitted:
+                if e["code"] is None:
+                    continue
+                total = e["vals"][-1] if e["vals"] else 0.0
+                logger.info(f"    {e['code']:<34} [{e['section'] or 'any':<7}] "
+                            f"{e['item']!r}  total={total:,.0f}")
 
     if report:
         logger.info("  --- reconciliation ---")

@@ -12,19 +12,26 @@ registry (REPORTS)  →  fetch (bronze + document store)  →  extract (silver f
 
 ## 0. What reconciles, and what does not
 
-The extractor reads **one** report layout: the independent accountant's
-**"Statement / Schedule of Revenues and Expenses"** — a single table of ~40
-named NCAA line items (rows) × a Total column (and, when present, the six sport
-columns). This is what state Auditors (e.g. Virginia APA) and audit firms
-(Baker Tilly, BDO, CLA, Cherry Bekaert, Forvis) publish.
+The extractor reads **two** report layouts, auto-detected per document:
 
-It does **not** read the raw **NCAA Membership Financial Reporting System
-export** — one page per sport ("Baseball", "Basketball", …) with
-"Subtotal All Teams" / "Not Related to Specific Teams" rows and a
-"Reporting Institution … Reporting Year FY…" header. Those are a different
-parser; do not add them to the registry expecting a reconcile. (Known examples
-in the registry today: UNM, Missouri State, UConn, Central Connecticut — kept
-only as provenance; they fail with `no_rows`.)
+1. **Audit-firm "Statement / Schedule of Revenues and Expenses"** — a single
+   table of ~40 named NCAA line items (rows) × a Total column (and, when
+   present, the six sport columns). Published by state Auditors (e.g. Virginia
+   APA) and audit firms (Baker Tilly, BDO, CLA, Cherry Bekaert, Forvis). Mapped
+   by **label** via `dimensions/crosswalks/ncaa_aup_to_canonical.csv`.
+
+2. **NCAA Membership Financial Reporting System (MFRS) export** — the system's
+   own output, with a numbered "Revenue/Expense Summary" (categories 1-19
+   revenue, 20-44 expense) and a "Reporting Institution … Reporting Year (FY)…"
+   header. Mapped by **category ID** via
+   `dimensions/crosswalks/ncaa_mfrs_id_to_canonical.csv` (IDs are a stable
+   taxonomy, so no label matching). `is_mfrs_export()` detects it and
+   `extract_doc` routes to `_parse_mfrs`. (UNM is the current example.)
+
+Still unreadable without more work: **scanned/image PDFs** (need OCR) and PDFs
+whose Statement table pdfplumber linearizes wrongly (columnar text read out of
+order — e.g. Missouri State, Central Connecticut; these show as `no_rows` or a
+tiny row count and are kept only as provenance).
 
 The join key everywhere is the IPEDS **`unitid`**.
 
@@ -98,8 +105,9 @@ the revenue/expense/excess gaps. Typical outcomes:
   label wrapped across lines oddly, or an expense block is mis-sectioned
   (whole side reads as `revenue`). These are structural; leave as a near-miss
   unless the fix is cheap.
-- **`no_rows` / sport-titled labels** ("Baseball", "Subtotal All Teams") → wrong
-  template (§0).
+- **`no_rows`** → a scanned/image PDF or one whose table pdfplumber garbles
+  (§0); not fixable by crosswalk. (MFRS exports are auto-detected and mapped by
+  ID, so diagnose reports them separately — there are no labels to triage.)
 
 ## 7. Add a crosswalk alias
 

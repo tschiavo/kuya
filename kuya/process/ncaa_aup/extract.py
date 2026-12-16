@@ -224,9 +224,101 @@ def _parse_emitted(pdf_path, crosswalk: dict) -> list[dict]:
     return emitted
 
 
+def _load_mfrs_crosswalk() -> dict:
+    cw = pd.read_csv(CROSSWALK.parent / "ncaa_mfrs_id_to_canonical.csv", dtype=str)
+    return {row.mfrs_id: (row.section, row.canonical_code) for row in cw.itertuples()}
+
+
+_MFRS_ROW = re.compile(r"^\s*(\d{1,2}[A-Z]?)\s+\S.*?\s(\$\(?-?[\d,]+\)?)(?:\s|$)")
+_MFRS_REV_TOTAL = re.compile(r"Total Operating Revenues\s+\$([\d,]+)")
+_MFRS_EXP_TOTAL = re.compile(r"Total Operating Expenses\s+\$([\d,]+)")
+
+
+def _mfrs_amount(tok: str) -> float:
+    neg = tok.startswith("$(") or tok.startswith("-")
+    tok = tok.replace("$", "").replace(",", "").strip("()").lstrip("-")
+    return -float(tok) if (neg and tok) else (float(tok) if tok else 0.0)
+
+
+def is_mfrs_export(pdf_path) -> bool:
+    """True if the PDF is the NCAA Membership Financial Reporting System export
+    (numbered Revenue/Expense Summary) rather than an audit-firm Schedule."""
+    import pdfplumber
+
+    with pdfplumber.open(pdf_path) as pdf:
+        head = " ".join((pdf.pages[i].extract_text() or "") for i in range(min(5, len(pdf.pages))))
+    return "Reporting Institution:" in head and (
+        "Revenue/Expense Summary" in head or "ID Item Amount" in head)
+
+
+def _parse_mfrs(pdf_path, mfrs_cw: dict, base_kw: dict) -> list[dict] | None:
+    """Parse the NCAA Membership Financial Reporting System export (one page per
+    category with a numbered 'Revenue/Expense Summary'). Categories carry stable
+    MFRS IDs (1-19 revenue, 20-44 expense), so we map by ID, not by label text.
+    Returns fact records, or None if this PDF is not an MFRS export."""
+    import pdfplumber
+
+    if not is_mfrs_export(pdf_path):
+        return None
+    with pdfplumber.open(pdf_path) as pdf:
+        amount: dict[str, float] = {}         # first (institutional) occurrence per ID
+        rev_total = exp_total = None
+        for page in pdf.pages:
+            for line in (page.extract_text() or "").splitlines():
+                m = _MFRS_ROW.match(line)
+                if m and m.group(1) not in amount:
+                    amount[m.group(1)] = _mfrs_amount(m.group(2))
+                if rev_total is None:
+                    mr = _MFRS_REV_TOTAL.search(line)
+                    if mr:
+                        rev_total = float(mr.group(1).replace(",", ""))
+                if exp_total is None:
+                    me = _MFRS_EXP_TOTAL.search(line)
+                    if me:
+                        exp_total = float(me.group(1).replace(",", ""))
+
+    # Map IDs to canonical codes and aggregate by (section, code): two IDs can
+    # share a code (41B/42B host-expense settlements), which must sum, not clash.
+    # Category 12 "Total NCAA" is a roll-up of 12A/12B/12C; most years print the
+    # children, but some print only the roll-up. Prefer the children; fall back
+    # to 12 only when none are present (so we never double-count).
+    twelve_children = any(k in amount for k in ("12A", "12B", "12C"))
+    agg: dict[tuple[str, str], float] = {}
+    for mid, amt in amount.items():
+        if mid not in mfrs_cw:            # non-category rows
+            continue
+        if mid == "12" and twelve_children:
+            continue
+        sec, code = mfrs_cw[mid]
+        agg[(sec, code)] = agg.get((sec, code), 0.0) + amt
+    if not agg:
+        return None
+
+    records = [{**base_kw, "line_item": code, "line_section": sec,
+                "column": "total", "amount": amt} for (sec, code), amt in agg.items()]
+    if rev_total is not None:
+        records.append({**base_kw, "line_item": "total_operating_rev",
+                        "line_section": "summary", "column": "total", "amount": rev_total})
+    if exp_total is not None:
+        records.append({**base_kw, "line_item": "total_operating_exp",
+                        "line_section": "summary", "column": "total", "amount": exp_total})
+    if rev_total is not None and exp_total is not None:
+        records.append({**base_kw, "line_item": "excess_deficiency", "line_section": "summary",
+                        "column": "total", "amount": rev_total - exp_total})
+    return records
+
+
 def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) -> pd.DataFrame:
-    crosswalk = _load_crosswalk()
     pdf_path = blob_path(storage_uri)
+    base_kw = dict(unitid=unitid, fiscal_year=fiscal_year, source=SOURCE, doc_id=doc_id)
+
+    mfrs = _parse_mfrs(pdf_path, _load_mfrs_crosswalk(), base_kw)
+    if mfrs is not None:
+        df = pd.DataFrame.from_records(mfrs)
+        df["ingested_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        return df
+
+    crosswalk = _load_crosswalk()
     emitted = _parse_emitted(pdf_path, crosswalk)
 
     records: list[dict] = []
