@@ -122,3 +122,8 @@ expense,support staff administrative salaries benefits and bonuses paid by the u
 any,excess deficiency of operating revenues over under expenses,excess_deficiency
 any,excess deficiency of operating over under expenses,excess_deficiency
 any,results of operations,excess_deficiency
+revenue,subtotal operating revenues,total_operating_rev
+expense,subtotal operating expenses,total_operating_exp
+revenue,in kind contributions,in_kind
+revenue,conference distributions,conference_distributions
+expense,membership and dues,memberships_dues

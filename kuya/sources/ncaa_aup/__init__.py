@@ -131,4 +131,17 @@ REPORTS = [
      "url": "https://www.fau.edu/controller/general-accounting/documents/fl-atlantic-univ-aup-6-30-17.pdf"},
     {"unitid": 157951, "fiscal_year": 2021, "institution_name": "Western Kentucky University", "doc_type": _D,
      "url": "https://www-prod01.wku.edu/regents/2022/wkuncaa_auditreport_fy21.pdf"},
+
+    # --- AUP embedded in a board-of-trustees/regents packet (the schedule-page
+    #     filter isolates the Statement pages within the larger PDF) ---
+    {"unitid": 102094, "fiscal_year": 2021, "institution_name": "University of South Alabama", "doc_type": _D,
+     "url": "https://www.southalabama.edu/departments/trustees/agendas/2022/03112022agenda.pdf"},
+    {"unitid": 220862, "fiscal_year": 2023, "institution_name": "University of Memphis", "doc_type": _D,
+     "url": "https://www.memphis.edu/bot/pdfs/march_2024_finance_and_audit_committee_v02.pdf"},
+    {"unitid": 157951, "fiscal_year": 2025, "institution_name": "Western Kentucky University", "doc_type": _D,
+     "url": "https://www.wku.edu/regents/2026/fbaquarterly02-20-26.pdf"},
+    {"unitid": 240453, "fiscal_year": 2025, "institution_name": "University of Wisconsin-Milwaukee", "doc_type": _D,
+     "url": "https://www.wisconsin.edu/regents/download/meeting_materials/2026_meeting_materials/Meeting-Book---UW-System-Board-of-Regents-Meeting-(June-4-5,-2026).pdf"},
+    {"unitid": 240277, "fiscal_year": 2023, "institution_name": "University of Wisconsin-Green Bay", "doc_type": _D,
+     "url": "https://www.wisconsin.edu/regents/download/meeting_materials/2024_meeting_materials/Meeting-Book---Audit-Committee-(December-5,-2024).pdf"},
 ]
