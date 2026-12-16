@@ -28,6 +28,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from kuya.config import BRONZE_DIR, SILVER_DIR
+from kuya.process.eada.legacy import LEGACY_YEARS, normalize_legacy_year
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
@@ -132,7 +133,10 @@ def normalize(years: list[int] | None = None) -> list[dict]:
             logger.warning(f"  ⚠ year {y} not in bronze (have {have}); skipping")
             continue
         try:
-            results.append(normalize_year(y))
+            if y in LEGACY_YEARS:
+                results.append(normalize_legacy_year(y))
+            else:
+                results.append(normalize_year(y))
         except Exception as e:  # noqa: BLE001 - one bad year must not abort the rest
             logger.warning(f"  ⚠ year {y} skipped: {e}")
             failed.append(y)
