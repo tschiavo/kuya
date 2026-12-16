@@ -171,64 +171,64 @@ def extract_doc(storage_uri: str, unitid: int, fiscal_year: int, doc_id: str) ->
                 sec, item = _section_and_item(" ".join(toks[:j]))
                 raw_rows.append({"sec": sec, "item": item, "vals": values})
 
-    # Phase 2: merge wrapped line items. A value-less, non-header row is a label
-    # continuation: attach it to the previous row if that row has values (label
-    # wrapped downward), else keep it to prepend to the next value row (upward).
-    def maps(lab):
-        return bool(lookup("revenue", lab) or lookup("expense", lab) or lookup("any", lab))
-
-    rows: list[dict] = []
-    for r in raw_rows:
-        is_header = r["sec"] is not None and not r["item"]
-        if r["vals"] or is_header:
-            rows.append(r)
-        elif not r["item"]:
-            continue  # blank line
-        elif rows and rows[-1]["vals"] and not maps(rows[-1]["item"]):
-            # downward wrap: prev row's label was truncated and doesn't map yet
-            rows[-1]["item"] = f'{rows[-1]["item"]} {r["item"]}'.strip()
-        else:
-            rows.append(r)  # leading-wrap fragment (Phase 3 prepends) or footer
-
-    # Phase 3: track section, rescue leading wraps, map to canonical, emit.
+    # Phase 2: single pass that maps rows and resolves wrapped line items in
+    # BOTH directions, using mapping success to pick the direction:
+    #  - a value-less label line is held as `pending` and prepended to the next
+    #    value row if that row doesn't map on its own (upward wrap);
+    #  - a value-less line is instead appended to the previous emitted row when
+    #    that row didn't map and the combination does (downward wrap).
+    # This keeps stacked wraps (two adjacent wrapped items) correctly paired.
     records: list[dict] = []
     section = None
     pending = None
-    unmatched: list[str] = []
-    for r in rows:
+    emitted: list[dict] = []  # value rows, in order, each {item, section, code, vals}
+    for r in raw_rows:
         if r["sec"] is not None:
             section = r["sec"]
             if not r["item"]:
                 pending = None
                 continue
         if not r["vals"]:
-            pending = r["item"] or None
+            if not r["item"]:
+                continue
+            # Accumulate consecutive value-less label lines (labels can wrap over
+            # several lines). First try to complete the previous row if it is
+            # still unmapped (downward wrap); otherwise hold for the next value
+            # row (upward wrap).
+            pending = f"{pending} {r['item']}".strip() if pending else r["item"]
+            if emitted and emitted[-1]["code"] is None:
+                combo = f'{emitted[-1]["item"]} {pending}'.strip()
+                c = lookup(emitted[-1]["section"], combo)
+                if c:
+                    emitted[-1]["item"], emitted[-1]["code"] = combo, c
+                    pending = None
             continue
 
-        item = r["item"]
-        code = lookup(section, item)
-        if code is None and pending:  # rescue an upward-wrapped line item
+        item, sec = r["item"], section
+        code = lookup(sec, item)
+        if code is None and pending:  # upward wrap: prepend held label
             combo = f"{pending} {item}".strip()
-            if lookup(section, combo):
-                code, item = lookup(section, combo), combo
+            if lookup(sec, combo):
+                code, item = lookup(sec, combo), combo
         pending = None
-        if code is None:
-            if len(r["vals"]) >= 2 and item:
-                unmatched.append(item)
-            continue
+        emitted.append({"item": item, "section": sec, "code": code, "vals": r["vals"]})
 
-        total = r["vals"][-1]
+    unmatched = [e["item"] for e in emitted if e["code"] is None and len(e["vals"]) >= 2 and e["item"]]
+    for e in emitted:
+        if e["code"] is None:
+            continue
+        vals, code = e["vals"], e["code"]
+        total = vals[-1]
         row_sections = "summary" if code in (
-            "total_operating_rev", "total_operating_exp", "excess_deficiency") else section
+            "total_operating_rev", "total_operating_exp", "excess_deficiency") else e["section"]
         base = dict(unitid=unitid, fiscal_year=fiscal_year, source=SOURCE,
                     line_item=code, line_section=row_sections, doc_id=doc_id)
         records.append({**base, "column": "total", "amount": total})
         # Emit the 6-way sport split only when the six values actually sum to the
         # Total — a self-check that rejects templates with a different column
         # count/order or a second (Grand) total column.
-        if len(r["vals"]) == len(SPORT_COLUMNS) + 1 \
-                and abs(sum(r["vals"][:-1]) - total) <= 1.0:
-            for col, val in zip(SPORT_COLUMNS, r["vals"][:-1]):
+        if len(vals) == len(SPORT_COLUMNS) + 1 and abs(sum(vals[:-1]) - total) <= 1.0:
+            for col, val in zip(SPORT_COLUMNS, vals[:-1]):
                 records.append({**base, "column": col, "amount": val})
 
     if unmatched:

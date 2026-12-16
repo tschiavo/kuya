@@ -62,3 +62,11 @@ revenue,conference distributions non media and non football bowl,conference_dist
 revenue,conference distributions of bowl generated revenue,conference_distributions_football_bowl
 revenue,royalties licensing advertisement and sponsorships,royalties_licensing_sponsorship
 revenue,athletics restricted endowment and investments income,endowment_investment_income
+revenue,bowl revenues,football_bowl_rev
+expense,footbal bowl expenses,football_bowl_exp
+expense,bowl expenses,football_bowl_exp
+expense,bowl expenses coaching compensation bonuses,football_bowl_coaching_comp
+expense,athletic facilities debt service lease and rental fees,facilities_debt_service_lease_rental
+expense,student athlete meals non travel,student_athlete_meals_nontravel
+any,excess of revenues over expenses,excess_deficiency
+any,net income loss from operations,excess_deficiency
