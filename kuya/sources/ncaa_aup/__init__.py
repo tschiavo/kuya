@@ -216,4 +216,10 @@ REPORTS = [
     # --- Louisiana Legislative Auditor (standalone single-school AUPs) ---
     {"unitid": 159391, "fiscal_year": 2024, "institution_name": "Louisiana State University and Agricultural & Mechanical College", "doc_type": _D,
      "url": "https://app.lla.la.gov/publicreports.nsf/0/44d088a82b87970086258c2e005e30a3/$file/00006d31.pdf"},
+
+    # Ohio Auditor of State AUPs are confirmed but unreachable from this
+    # environment (ohioauditor.gov does not resolve here — sandbox AND in-app
+    # browser; needs a resolving network/VPN). Exact confirmed URLs are kept as
+    # leads in docs/ncaa_aup_runbook.md §10; add them here and fetch from a
+    # network that resolves the host.
 ]

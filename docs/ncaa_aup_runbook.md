@@ -152,10 +152,23 @@ registry and fetch from an environment with open egress.
 university's NCAA AUP is published as a standalone single-school PDF at
 `ohioauditor.gov/AuditSearch/Reports/<pubyear>/<School>_NCAA_<FY>_<County>_FINAL.pdf`.
 The publication-year folder is usually FY+1 but must be verified (Cincinnati /
-Toledo FY2024 sit under `/Reports/2024/`). Confirmed targets: Ohio State
-(Franklin), Cincinnati (Hamilton), Toledo (Lucas), Bowling Green (Wood), Kent
-State (Portage). Discover a host's folder/filename pattern once, then enumerate
-years — do not fetch blind filename guesses.
+Toledo FY2024 sit under `/Reports/2024/`). Discover a host's folder/filename
+pattern once, then enumerate years — do not fetch blind filename guesses.
+
+Confirmed exact URLs (unitid, FY resolved — paste straight into `REPORTS` and
+fetch from a network that resolves `ohioauditor.gov`):
+
+```
+204796 FY2021 OSU            /AuditSearch/Reports/2022/OSU_NCAA_2021-Franklin_FINAL.pdf
+201885 FY2024 Cincinnati     /AuditSearch/Reports/2024/University_of_Cincinnati_NCAA_2024_Hamilton_FINAL.pdf
+206084 FY2024 Toledo         /AuditSearch/Reports/2024/University_of_Toledo_NCAA_2024_Lucas_FINAL.pdf
+206084 FY2025 Toledo         /auditsearch/Reports/2026/University_of_Toledo_NCAA_2025_Lucas_FINAL.pdf
+201441 FY2024 Bowling Green  /AuditSearch/Reports/2025/Bowling_Green_State_University_2024_Wood_NCAA_FINAL.pdf
+203517 FY2023 Kent State     /AuditSearch/Reports/2024/Kent_State_University_NCAA_2023-Portage_FINAL.pdf
+```
+
+These are the audit-firm AUP (label-mapped) template, so expect to add a few
+crosswalk aliases after the first fetch, not auto-reconcile.
 
 **Oklahoma State** (`adminfinance.okstate.edu/site-files/documents/financial-statements/`)
 — full AUP back-catalog, but filenames vary year to year and the host is
