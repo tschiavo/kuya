@@ -198,3 +198,23 @@ University System) unless page-range support lands.
 - Georgia (`georgiadogs.com/documents/download/...`) and Tennessee Tech
   (`tntech.edu/enrollcomm/pdf/...`) post the raw MFRS export every year — easy
   repeat harvests back to ~FY2020.
+
+### Harvesting MFRS exports at scale (Sidearm / GCS hosts)
+
+Most public athletics departments now post the raw MFRS export, but newer
+Sidearm ("OneField"/Nuxt) sites serve `/documents/<...>.pdf` as an HTML *viewer
+wrapper*, not the PDF. Resolve the real file by reading the viewer page's
+iframe/embed `src` or "Download PDF" href in a browser — blind path-guessing
+fails. The real object is one of:
+- a Sidearm S3 object `s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/<key>/
+  documents/<y>/<m>/<d>/<file>.pdf`, where `<key>` may be a **slug, not the
+  athletics domain** (WVU `wvuni.sidearmsports.com`, Kansas
+  `ukansas.sidearmsports.com`, Kansas State `kstate.sidearmsports.com`;
+  Wisconsin/Washington use their plain domain); or
+- a Google Cloud Storage object `storage.googleapis.com/<site>-prod/...`
+  (Penn State `gopsusports-prod`, Washington State `wsucougars-com-prod`).
+
+Media FOIA re-hosts (SwimSwam `swimswam.com/wp-content/uploads/`, CalMatters)
+carry raw MFRS exports for schools that don't self-post a stable PDF (Ohio
+State, UC Berkeley). Flag the host in the registry comment; content is the
+institution's own export.

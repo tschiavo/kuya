@@ -247,8 +247,11 @@ def is_mfrs_export(pdf_path) -> bool:
 
     with pdfplumber.open(pdf_path) as pdf:
         head = " ".join((pdf.pages[i].extract_text() or "") for i in range(min(5, len(pdf.pages))))
-    return "Reporting Institution:" in head and (
-        "Revenue/Expense Summary" in head or "ID Item Amount" in head)
+    # Some exports extract with spaces stripped ("ReportingInstitution:"), so
+    # match against a whitespace-removed copy of the head.
+    norm = "".join(head.split())
+    return "ReportingInstitution:" in norm and (
+        "Revenue/ExpenseSummary" in norm or "IDItemAmount" in norm)
 
 
 def _parse_mfrs(pdf_path, mfrs_cw: dict, base_kw: dict) -> list[dict] | None:

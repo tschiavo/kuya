@@ -222,4 +222,68 @@ REPORTS = [
     # browser; needs a resolving network/VPN). Exact confirmed URLs are kept as
     # leads in docs/ncaa_aup_runbook.md §10; add them here and fetch from a
     # network that resolves the host.
+    # Ohio State posts its MFRS export via news.osu.edu, but those /download/
+    # <uuid>/ links rotate and 404. FY2025 mirrored off-site (content = OSU's
+    # official "fy25ncaamembershipreportfinal" MFRS export) is directly fetchable:
+    {"unitid": 204796, "fiscal_year": 2025, "institution_name": "Ohio State University-Main Campus", "doc_type": _D,
+     "url": "https://swimswam.com/wp-content/uploads/2026/02/fy25ncaamembershipreportfinal-1.pdf"},
+
+    # MFRS exports via media FOIA re-hosts (content = each school's official
+    # MFRS export; official sites don't post a stable direct PDF):
+    {"unitid": 110635, "fiscal_year": 2025, "institution_name": "University of California-Berkeley", "doc_type": _D,
+     "url": "https://calmatters.org/wp-content/uploads/2026/12/FY-25-NCAA-MFRS-Report-2.pdf"},
+    {"unitid": 237525, "fiscal_year": 2025, "institution_name": "Marshall University", "doc_type": _D,
+     "url": "https://swimswam.com/wp-content/uploads/2026/02/httpXMNDPJLE0D1T69vFY25-AUP-NCAA-Report-6.pdf"},
+
+    # Louisiana Legislative Auditor (app.lla.la.gov) — standalone single-school
+    # AUPs (audit-firm template, label-mapped). Opaque Domino-hash URLs.
+    {"unitid": 160658, "fiscal_year": 2024, "institution_name": "University of Louisiana at Lafayette", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/06f09837e782004786258c1c0062c767/$file/00006a80a.pdf"},
+    {"unitid": 159717, "fiscal_year": 2024, "institution_name": "McNeese State University", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/0b0c33dfebe288e386258c2000555caa/$file/00006ae5.pdf"},
+    {"unitid": 159966, "fiscal_year": 2024, "institution_name": "Nicholls State University", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/a3fcc04757031d3a86258c1f0060003f/$file/00006ad2.pdf"},
+    {"unitid": 160612, "fiscal_year": 2024, "institution_name": "Southeastern Louisiana University", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/82750ea010d3c1a886258c2d005c85b5/$file/00006d03.pdf"},
+    {"unitid": 159939, "fiscal_year": 2024, "institution_name": "University of New Orleans", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/374c3f4067e6e73b86258c36006bd3b9/$file/00006e4d.pdf"},
+    {"unitid": 160038, "fiscal_year": 2024, "institution_name": "Northwestern State University of Louisiana", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/8c26af452fc341d786258c2100620e57/$file/00006b40a.pdf"},
+    {"unitid": 159009, "fiscal_year": 2024, "institution_name": "Grambling State University", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/da9a2e3d8e9355e986258c5f0053f38b/$file/000071bda.pdf"},
+
+    {"unitid": 218654, "fiscal_year": 2025, "institution_name": "University of South Carolina Beaufort", "doc_type": _D,
+     "url": "https://coliseum.sc.edu/about/offices_and_divisions/controller/documents/usc_beaufort_ncaa_aup_final_6.30.25.pdf"},
+
+    # --- MFRS exports: Sidearm S3 (bucket key may be a slug, not the domain)
+    # and Google Cloud Storage (<site>-prod). Resolve the viewer page's embed
+    # src in a browser; blind path-guessing fails (see runbook §0). ---
+    {"unitid": 214777, "fiscal_year": 2025, "institution_name": "Pennsylvania State University-Main Campus", "doc_type": _D,
+     "url": "https://storage.googleapis.com/gopsusports-prod/2026/02/05/IW8b4ZXbrdkZIDoc9OFKuwsOMrNWoYNqwPs8w3Gl.pdf"},
+    {"unitid": 214777, "fiscal_year": 2024, "institution_name": "Pennsylvania State University-Main Campus", "doc_type": _D,
+     "url": "https://storage.googleapis.com/gopsusports-prod/2025/01/22/spXguMPvjWwtIY5ZnA5q6EcHy9pDeQWyCp3Ft9VS.pdf"},
+    {"unitid": 240444, "fiscal_year": 2025, "institution_name": "University of Wisconsin-Madison", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/uwbadgers.com/documents/2026/1/16/Final_FY25_NCAA_Report.pdf"},
+    {"unitid": 240444, "fiscal_year": 2024, "institution_name": "University of Wisconsin-Madison", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/uwbadgers.com/documents/2025/1/16/Final_FY24_NCAA_Report.pdf"},
+    {"unitid": 236948, "fiscal_year": 2025, "institution_name": "University of Washington-Seattle Campus", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/washington.sidearmsports.com/documents/2026/1/17/FY25_NCAA_FINAL.pdf"},
+    {"unitid": 236939, "fiscal_year": 2025, "institution_name": "Washington State University", "doc_type": _D,
+     "url": "https://storage.googleapis.com/wsucougars-com-prod/2026/06/16/auhiHxB2kx2BtxXrFt9wtFSZF3Qy5iQZvEm6GRUf.pdf"},
+    {"unitid": 236939, "fiscal_year": 2024, "institution_name": "Washington State University", "doc_type": _D,
+     "url": "https://storage.googleapis.com/wsucougars-com-prod/2026/06/16/Cuc0Fgk9kTetNqniRLTB82wGfYj869Gn7e4GcHAw.pdf"},
+    {"unitid": 238032, "fiscal_year": 2025, "institution_name": "West Virginia University", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/wvuni.sidearmsports.com/documents/2026/1/16/2025_NCAA__MFRS__Financial__Report.pdf"},
+    {"unitid": 155317, "fiscal_year": 2025, "institution_name": "University of Kansas", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/ukansas.sidearmsports.com/documents/2026/1/15/FY_24-25_NCAA_Final_Report.pdf"},
+    {"unitid": 155317, "fiscal_year": 2024, "institution_name": "University of Kansas", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/ukansas.sidearmsports.com/documents/2025/1/15/FY_2023-24_NCAA_Financial_Report_final_version.pdf"},
+    {"unitid": 155399, "fiscal_year": 2024, "institution_name": "Kansas State University", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/kstate.sidearmsports.com/documents/2025/4/8/NCAA_FRS_Report_FY24.pdf"},
+
+    # Wyoming & Maine: audit-firm AUP on institutional .edu hosts.
+    {"unitid": 240727, "fiscal_year": 2025, "institution_name": "University of Wyoming", "doc_type": _D,
+     "url": "https://www.uwyo.edu/budget-finance/_files/budget-and-institutional-planning/docs/budget/university-of-wyoming-intercollegiate-athletics-report-2025.pdf"},
+    {"unitid": 161253, "fiscal_year": 2020, "institution_name": "University of Maine", "doc_type": _D,
+     "url": "https://www.maine.edu/strategic-procurement/wp-content/uploads/sites/5/2021/04/2020-Agreed-Upon-Procedures.pdf"},
 ]
