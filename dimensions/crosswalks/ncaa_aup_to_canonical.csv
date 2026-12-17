@@ -133,3 +133,5 @@ expense,settlement,ncaa_host_expense_settlements
 expense,enhanced education benefits,enhanced_educational_benefits
 expense,athletics student aid,athletic_student_aid
 expense,bonuses paid by the university and related entities,support_staff_comp_university
+expense,and bonuses paid by the university and related entities,support_staff_comp_university
+expense,and bonuses paid by a third party,support_staff_comp_third_party
