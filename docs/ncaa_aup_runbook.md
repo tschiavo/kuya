@@ -140,3 +140,48 @@ python -m kuya.process.ncaa_aup.coverage
 ```
 
 Prints reconciled / any-data counts against the public Division I universe.
+
+## 10. Known leads not fetchable from this environment
+
+These are real, indexed standalone single-school AUPs, but the fetch sandbox
+cannot reach their hosts (DNS not resolved, or the host returns a 403 bot
+block-page). A normal network / browser should retrieve them — add to the
+registry and fetch from an environment with open egress.
+
+**Ohio Auditor of State** — the richest Midwest vein. Every Ohio public
+university's NCAA AUP is published as a standalone single-school PDF at
+`ohioauditor.gov/AuditSearch/Reports/<pubyear>/<School>_NCAA_<FY>_<County>_FINAL.pdf`.
+The publication-year folder is usually FY+1 but must be verified (Cincinnati /
+Toledo FY2024 sit under `/Reports/2024/`). Confirmed targets: Ohio State
+(Franklin), Cincinnati (Hamilton), Toledo (Lucas), Bowling Green (Wood), Kent
+State (Portage). Discover a host's folder/filename pattern once, then enumerate
+years — do not fetch blind filename guesses.
+
+**Oklahoma State** (`adminfinance.okstate.edu/site-files/documents/financial-statements/`)
+— full AUP back-catalog, but filenames vary year to year and the host is
+WAF-protected (403 to bots). Confirmed: FY2019–FY2021.
+
+**South Carolina State Library** (`dc.statelibrary.sc.gov/.../bitstreams/<uuid>/content`)
+— Clemson FY2018, Winthrop FY2013, SC State FY2013; WAF 403 to bots.
+
+**Washington State** (`ncaastudy.wsu.edu`) — dedicated NCAA-study subdomain;
+lower-confidence, opaque CMS filenames; spot-check before trusting.
+
+Skip (not harvestable as single-school AUPs): Kansas (Kansas Athletics Inc. is a
+separate 501(c)(3)), and university-system board bundles (SDBOR, Montana
+University System) unless page-range support lands.
+
+### Southeast dead-ends (do not re-chase)
+
+- SEC/ACC flagships (Florida, FSU, Auburn, Alabama, Tennessee-Knoxville, Miss.
+  State, Ole Miss, Louisville, NC State, Georgia Tech) publish no standalone AUP
+  PDF — their report surfaces only inside bundled board-of-trustees audit-
+  committee packets. Florida's auditor posts GASB "Athletics Association"
+  audited financials, which are NOT the AUP statement.
+- Louisiana Legislative Auditor (`app.lla.la.gov`) posts standalone single-school
+  AUPs, but UL-Lafayette / UL-Monroe are scanned-image PDFs (no text layer, need
+  OCR) and LSU's is a wide per-sport matrix pdfplumber mangles (column numbers
+  bleed into the "Contributions" label) — captured but not reconciling.
+- Georgia (`georgiadogs.com/documents/download/...`) and Tennessee Tech
+  (`tntech.edu/enrollcomm/pdf/...`) post the raw MFRS export every year — easy
+  repeat harvests back to ~FY2020.

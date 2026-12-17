@@ -179,4 +179,41 @@ REPORTS = [
      "url": "https://charleston.edu/controller/files/financial-reports/ncaa-2025.pdf"},
     {"unitid": 179566, "fiscal_year": 2025, "institution_name": "Missouri State University-Springfield", "doc_type": _D,
      "url": "https://www.missouristate.edu/FinancialServices/_Files/2025MSU_AUP.pdf"},
+
+    # --- NCAA MFRS per-sport exports (parsed by category ID, not label) ---
+    # Sidearm-powered athletics sites serve these from an S3 path; official .edu
+    # hosts for the rest. Two are posted off-site via public-records requests
+    # (content verified as the institution's own MFRS export): Arkansas State
+    # (talkbusiness.net) and Indiana Bloomington (NPR member-station CDN).
+    {"unitid": 203517, "fiscal_year": 2024, "institution_name": "Kent State University at Kent", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/kentstatesports.com/documents/2025/7/17/KSU_frs_report-FY24.pdf"},
+    {"unitid": 159647, "fiscal_year": 2024, "institution_name": "Louisiana Tech University", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/latechsports.com/documents/2025/3/28/FY24_NCAA_Financial_Report.pdf"},
+    {"unitid": 221847, "fiscal_year": 2024, "institution_name": "Tennessee Technological University", "doc_type": _D,
+     "url": "https://ouweb.tntech.edu/enrollcomm/pdf/2023-24-NCAA-Financial-Report.pdf"},
+    {"unitid": 106458, "fiscal_year": 2023, "institution_name": "Arkansas State University", "doc_type": _D,
+     "url": "https://talkbusiness.net/wp-content/uploads/2024/02/NCAA_Revenue_Expense_Report_FY23_Ark_St.pdf"},
+    {"unitid": 230764, "fiscal_year": 2025, "institution_name": "University of Utah", "doc_type": _D,
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/utahutes.com/documents/2026/1/21/FY25_NCAA_Revenue_and_Expense_Report.pdf"},
+    {"unitid": 106397, "fiscal_year": 2025, "institution_name": "University of Arkansas", "doc_type": _D,
+     "url": "https://static.arkansasrazorbacks.com/pdf/athletics/ncaa-membership/2024-25.pdf"},
+    {"unitid": 106397, "fiscal_year": 2024, "institution_name": "University of Arkansas", "doc_type": _D,
+     "url": "https://static.arkansasrazorbacks.com/pdf/athletics/ncaa-membership/2023-24.pdf"},
+    {"unitid": 151351, "fiscal_year": 2025, "institution_name": "Indiana University-Bloomington", "doc_type": _D,
+     "url": "https://npr.brightspotcdn.com/f8/cd/6f6273e141998c6ff6b63178b250/2025-ncaa-frs-report.pdf"},
+    # UGA & Tennessee Tech post the raw MFRS export every year (same host pattern).
+    {"unitid": 139959, "fiscal_year": 2025, "institution_name": "University of Georgia", "doc_type": _D,
+     "url": "https://georgiadogs.com/documents/download/2026/1/15/2025_NCAA_Financial_Report.pdf"},
+    {"unitid": 139959, "fiscal_year": 2023, "institution_name": "University of Georgia", "doc_type": _D,
+     "url": "https://georgiadogs.com/documents/download/2024/2/8/2023_Reporting_Year.pdf"},
+    {"unitid": 139959, "fiscal_year": 2022, "institution_name": "University of Georgia", "doc_type": _D,
+     "url": "https://georgiadogs.com/documents/download/2023/2/8/2021-22_Reporting_Year.pdf"},
+    {"unitid": 221847, "fiscal_year": 2023, "institution_name": "Tennessee Technological University", "doc_type": _D,
+     "url": "https://www.tntech.edu/enrollcomm/pdf/2022-23_NCAA-Financial-Report.pdf"},
+    {"unitid": 221847, "fiscal_year": 2022, "institution_name": "Tennessee Technological University", "doc_type": _D,
+     "url": "https://www.tntech.edu/enrollcomm/pdf/NCAA_Financial-Report_2021-22.pdf"},
+
+    # --- Louisiana Legislative Auditor (standalone single-school AUPs) ---
+    {"unitid": 159391, "fiscal_year": 2024, "institution_name": "Louisiana State University and Agricultural & Mechanical College", "doc_type": _D,
+     "url": "https://app.lla.la.gov/publicreports.nsf/0/44d088a82b87970086258c2e005e30a3/$file/00006d31.pdf"},
 ]
