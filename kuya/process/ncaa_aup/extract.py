@@ -378,15 +378,25 @@ def validate(df: pd.DataFrame) -> dict:
             split_ok = False
             break
 
+    # excess_identity cross-checks a separately-reported excess/deficiency line
+    # against (rev - exp). Some templates (e.g. several Louisiana LLA AUPs) carry
+    # no such line; there is then nothing to cross-check, and revenue and expense
+    # are each already validated against their own totals (rev_items/exp_items
+    # above), so treat the identity as satisfied when the line is genuinely
+    # absent. This only relaxes the gate where the fact does not exist — a doc
+    # that does report an excess line is still held to the dollar.
+    rev_total, exp_total = g("total_operating_rev"), g("total_operating_exp")
+    has_excess = "excess_deficiency" in tot.index
+    excess_ok = (abs((rev_total - exp_total) - g("excess_deficiency")) <= 1.0
+                 if has_excess else True)
+
     checks = {
         "rev_items_sum_vs_total": (round(rev_items, 2), g("total_operating_rev"),
                                    abs(rev_items - g("total_operating_rev")) <= 1.0),
         "exp_items_sum_vs_total": (round(exp_items, 2), g("total_operating_exp"),
                                    abs(exp_items - g("total_operating_exp")) <= 1.0),
-        "excess_identity": (round(g("total_operating_rev") - g("total_operating_exp"), 2),
-                            g("excess_deficiency"),
-                            abs((g("total_operating_rev") - g("total_operating_exp"))
-                                - g("excess_deficiency")) <= 1.0),
+        "excess_identity": (round(rev_total - exp_total, 2),
+                            g("excess_deficiency"), excess_ok),
         "sport_split_rows_match_total": (None, None, bool(split_ok)),
     }
     return checks
